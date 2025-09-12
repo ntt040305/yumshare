@@ -259,6 +259,7 @@ export class MessageComponent implements OnInit, OnDestroy {
       })
     );
   }
+  
 
   private joinChat() {
     if (!this.mineProfile?.id) {

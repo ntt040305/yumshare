@@ -18,6 +18,7 @@ import * as NotificationActions from '../../ngrx/notification/notification.actio
 import * as NotificationSelectors from '../../ngrx/notification/notification.selectors';
 import * as AuthSelectors from '../../ngrx/auth/auth.selectors';
 import { TranslatePipe } from '@ngx-translate/core';
+import {TranslateService} from "@ngx-translate/core";
 @Component({
   selector: 'app-notification-list',
   standalone: true,
@@ -41,7 +42,7 @@ export class NotificationListComponent implements OnInit, OnDestroy {
   private snackBar = inject(MatSnackBar);
   private dialogRef = inject(MatDialogRef<NotificationListComponent>);
   private subscriptions: Subscription[] = [];
-
+  private translate = inject(TranslateService);
   // NgRx Observables
   notifications$: Observable<Notification[]>;
   messageNotifications$: Observable<Notification[]>;
@@ -209,4 +210,5 @@ export class NotificationListComponent implements OnInit, OnDestroy {
       })
     );
   }
+
 }

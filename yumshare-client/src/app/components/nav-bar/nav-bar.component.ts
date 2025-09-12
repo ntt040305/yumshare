@@ -62,7 +62,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
 
   ) {
     translate.addLangs(['en', 'vi']);
-
+    
     // Initialize currentLang using recommended methods
     this.currentLang =
       translate.getCurrentLang() ||
