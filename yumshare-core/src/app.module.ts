@@ -31,7 +31,7 @@ import { CompressionMiddleware } from './common/middleware/compression.middlewar
       username: process.env.DB_USER || '',
       password: process.env.DB_PASS || '',
       database: process.env.DB_NAME || '',
-      ssl: process.env.DB_SSL === 'true', // Neon/Supabase require SSL
+      ssl: process.env.DB_SSL === 'true', // Neon requires SSL
       autoLoadEntities: true,
       synchronize: false, // Disable auto-sync to prevent schema conflicts
       // Add timezone configuration for Vietnam

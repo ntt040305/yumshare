@@ -3,7 +3,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { CategoriesService } from './categories.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
-import { SupabaseStorageService } from '../common/services/supabase-storage.service';
+import { StorageService } from '../common/services/storage.service';
 import { QueryOptsDto } from '../common/dto/query-opts.dto';
 import { RateLimit, RateLimits } from '../common/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../common/guards/rate-limit.guard';
@@ -13,7 +13,7 @@ import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 export class CategoriesController {
   constructor(
     private readonly categoriesService: CategoriesService,
-    private readonly supabaseStorageService: SupabaseStorageService,
+    private readonly storageService: StorageService,
   ) {}
 
   @Post()
@@ -80,8 +80,8 @@ export class CategoriesController {
     )
     file: Express.Multer.File,
   ) {
-    // Upload image to Supabase Storage
-    const imageUrl = await this.supabaseStorageService.uploadImage(file, `categories/${id}`);
+    // Upload image to Cloudinary
+    const imageUrl = await this.storageService.uploadImage(file, `categories/${id}`);
     
     // Update category with image URL
     return this.categoriesService.update(id, { image_url: imageUrl.mainUrl });

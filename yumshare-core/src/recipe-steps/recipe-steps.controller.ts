@@ -5,14 +5,14 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { RecipeStepsService } from './recipe-steps.service';
 import { CreateRecipeStepDto } from './dto/create-recipe-step.dto';
 import { UpdateRecipeStepDto } from './dto/update-recipe-step.dto';
-import { SupabaseStorageService } from '../common/services/supabase-storage.service';
+import { StorageService } from '../common/services/storage.service';
 
 @Controller('recipe-steps')
 @UseGuards(RateLimitGuard)
 export class RecipeStepsController {
   constructor(
     private readonly recipeStepsService: RecipeStepsService,
-    private readonly supabaseStorageService: SupabaseStorageService,
+    private readonly storageService: StorageService,
   ) {}
 
   @Post(':recipeId')
@@ -68,8 +68,8 @@ export class RecipeStepsController {
     )
     file: Express.Multer.File,
   ) {
-    // Upload image to Supabase Storage
-    const imageUrl = await this.supabaseStorageService.uploadImage(file, `recipe-steps/${stepId}`);
+    // Upload image to Cloudinary
+    const imageUrl = await this.storageService.uploadImage(file, `recipe-steps/${stepId}`);
     
     // Update step with image URL
     return this.recipeStepsService.uploadStepImage(stepId, imageUrl.mainUrl);
@@ -89,8 +89,8 @@ export class RecipeStepsController {
     )
     file: Express.Multer.File,
   ) {
-    // Upload video to Supabase Storage
-    const videoUrl = await this.supabaseStorageService.uploadVideo(file, `recipe-steps/${stepId}`);
+    // Upload video to Cloudinary
+    const videoUrl = await this.storageService.uploadVideo(file, `recipe-steps/${stepId}`);
     
     // Update step with video URL
     return this.recipeStepsService.uploadStepVideo(stepId, videoUrl);

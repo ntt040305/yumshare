@@ -13,11 +13,11 @@ services:
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT # full service-account JSON on one line
         sync: false
-      - key: SUPABASE_URL
+      - key: CLOUDINARY_CLOUD_NAME
         sync: false
-      - key: SUPABASE_ANON_KEY
+      - key: CLOUDINARY_API_KEY
         sync: false
-      - key: SUPABASE_BUCKET_NAME
+      - key: CLOUDINARY_API_SECRET
         sync: false
       - key: DB_HOST
         sync: false

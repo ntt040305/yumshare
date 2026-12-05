@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { SupabaseStorageService } from './services/supabase-storage.service';
+import { StorageService } from './services/storage.service';
 import { TimezoneService } from './services/timezone.service';
 import { ImageCompressionService } from './services/image-compression.service';
 import { OptimizedQueryService } from './services/optimized-query.service';
@@ -9,7 +9,7 @@ import { CompressionMiddleware } from './middleware/compression.middleware';
 
 @Module({
   providers: [
-    SupabaseStorageService, 
+    StorageService, 
     TimezoneService, 
     ImageCompressionService,
     OptimizedQueryService,
@@ -18,7 +18,7 @@ import { CompressionMiddleware } from './middleware/compression.middleware';
     CompressionMiddleware
   ],
   exports: [
-    SupabaseStorageService, 
+    StorageService, 
     TimezoneService, 
     ImageCompressionService,
     OptimizedQueryService,

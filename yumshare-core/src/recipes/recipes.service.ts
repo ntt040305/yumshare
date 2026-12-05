@@ -5,7 +5,7 @@ import { Recipe } from './entities/recipe.entity/recipe.entity';
 import { CreateRecipeDto } from './dto/create-recipe.dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto/update-recipe.dto';
 import { User } from '../auth/entities/user.entity';
-import { SupabaseStorageService } from '../common/services/supabase-storage.service';
+import { StorageService } from '../common/services/storage.service';
 import { RecipeStep } from '../recipe-steps/entities/recipe-step.entity';
 import { ListResult } from '../common/types/list-result.type';
 import { QueryOptsDto } from '../common/dto/query-opts.dto';
@@ -21,7 +21,7 @@ export class RecipesService {
     private readonly userRepository: Repository<User>,
     @InjectRepository(RecipeStep)
     private readonly recipeStepRepository: Repository<RecipeStep>,
-    private readonly supabaseStorageService: SupabaseStorageService,
+    private readonly storageService: StorageService,
     private readonly dataSource: DataSource,
     private readonly optimizedQueryService: OptimizedQueryService,
     @Inject(forwardRef(() => NotificationsService))
@@ -298,7 +298,7 @@ export class RecipesService {
         if (oldVideoUrl && this.isSupabaseStorageUrl(oldVideoUrl)) {
           try {
             // Delete old video from Supabase Storage
-            await this.supabaseStorageService.deleteVideo(oldVideoUrl);
+            await this.storageService.deleteVideo(oldVideoUrl);
           } catch (error) {
             console.error('Failed to delete old video from Supabase Storage:', error);
             // Continue with update even if deletion fails
@@ -314,7 +314,7 @@ export class RecipesService {
         if (oldImageUrl && this.isSupabaseStorageUrl(oldImageUrl)) {
           try {
             // Delete old image from Supabase Storage
-            await this.supabaseStorageService.deleteImage(oldImageUrl);
+            await this.storageService.deleteImage(oldImageUrl);
           } catch (error) {
             console.error('Failed to delete old image from Supabase Storage:', error);
             // Continue with update even if deletion fails
@@ -373,7 +373,7 @@ export class RecipesService {
       // Remove image and video from Supabase Storage before deleting recipe
       if (recipe.image_url && this.isSupabaseStorageUrl(recipe.image_url)) {
         try {
-          await this.supabaseStorageService.deleteImage(recipe.image_url);
+          await this.storageService.deleteImage(recipe.image_url);
         } catch (error) {
           console.error('Failed to delete image from Supabase Storage:', error);
         }
@@ -381,7 +381,7 @@ export class RecipesService {
 
       if (recipe.video_url && this.isSupabaseStorageUrl(recipe.video_url)) {
         try {
-          await this.supabaseStorageService.deleteVideo(recipe.video_url);
+          await this.storageService.deleteVideo(recipe.video_url);
         } catch (error) {
           console.error('Failed to delete video from Supabase Storage:', error);
         }
@@ -410,14 +410,14 @@ export class RecipesService {
     // Check if there's an existing image on Supabase Storage and delete it first
     if (recipe.image_url && this.isSupabaseStorageUrl(recipe.image_url)) {
       try {
-        await this.supabaseStorageService.deleteImage(recipe.image_url);
+        await this.storageService.deleteImage(recipe.image_url);
       } catch (error) {
         console.error('Failed to delete existing image from Supabase Storage:', error);
         // Continue with upload even if deletion fails
       }
     }
 
-    const imageResult = await this.supabaseStorageService.uploadImage(file, `recipes/${recipeId}`);
+    const imageResult = await this.storageService.uploadImage(file, `recipes/${recipeId}`);
     recipe.image_url = imageResult.mainUrl;
     // Note: thumbnail URL is available in imageResult.thumbnailUrl if needed
     return this.recipeRepository.save(recipe);
@@ -432,15 +432,15 @@ export class RecipesService {
     // Check if there's an existing video on Supabase Storage and delete it first
     if (recipe.video_url && this.isSupabaseStorageUrl(recipe.video_url)) {
       try {
-        await this.supabaseStorageService.deleteVideo(recipe.video_url);
+        await this.storageService.deleteVideo(recipe.video_url);
       } catch (error) {
         console.error('Failed to delete existing video from Supabase Storage:', error);
         // Continue with upload even if deletion fails
       }
     }
 
-    // Upload video to Supabase Storage
-    const videoUrl = await this.supabaseStorageService.uploadVideo(file, `recipes/${recipeId}`);
+    // Upload video to Cloudinary
+    const videoUrl = await this.storageService.uploadVideo(file, `recipes/${recipeId}`);
 
     // Update video URL
     recipe.video_url = videoUrl;
@@ -455,7 +455,7 @@ export class RecipesService {
 
     if (recipe.video_url) {
       // Remove video from Supabase Storage
-      await this.supabaseStorageService.deleteVideo(recipe.video_url);
+      await this.storageService.deleteVideo(recipe.video_url);
       
       // Clear video URL from recipe
       recipe.video_url = null as any;
@@ -473,7 +473,7 @@ export class RecipesService {
 
     if (recipe.image_url) {
       // Remove image from Supabase Storage
-      await this.supabaseStorageService.deleteImage(recipe.image_url);
+      await this.storageService.deleteImage(recipe.image_url);
       
       // Clear image URL from recipe
       recipe.image_url = null as any;
