@@ -9,7 +9,10 @@ async function bootstrap() {
   process.env.TZ = 'Asia/Ho_Chi_Minh';
   
   const app = await NestFactory.create(AppModule);
-  const serviceAccount = require('../src/config/private-key.json');
+  // Prod: FIREBASE_SERVICE_ACCOUNT holds the key JSON; local dev falls back to the gitignored file
+  const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
+    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+    : require('../src/config/private-key.json');
   admin.initializeApp({
     credential: admin.credential.cert(serviceAccount),
   });

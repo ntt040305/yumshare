@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: yumshare-core
+    runtime: docker
+    dockerContext: ./yumshare-core
+    dockerfilePath: ./yumshare-core/Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN # e.g. https://<project>.web.app,https://<project>.firebaseapp.com
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT # full service-account JSON on one line
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_BUCKET_NAME
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"

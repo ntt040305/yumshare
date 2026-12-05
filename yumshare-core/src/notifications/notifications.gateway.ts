@@ -13,7 +13,7 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 @WebSocketGateway({
   cors: {
-    origin: "http://localhost:4200", // Angular dev server
+    origin: process.env.CORS_ORIGIN?.split(',') ?? "http://localhost:4200", // comma-separated list in prod
     credentials: true
   }
 })
