@@ -1,20 +1,20 @@
 <div class="sidebar">
-    <div class="logo-section">
-        <img src="assets/logo.png" class="logo" />
-    </div>
-    <mat-nav-list>
-        <a mat-list-item routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            <mat-icon>home</mat-icon>
-            <span>{{ 'Home' | translate }}</span>
-        </a>
-        <a mat-list-item routerLink="/search" routerLinkActive="active">
-            <mat-icon>search</mat-icon>
-            <span>{{ 'Search Recipes' | translate }}</span>
-        </a>
-        <a mat-list-item routerLink="/faq" routerLinkActive="active">
-            <mat-icon>help</mat-icon>
-            <span>{{ 'FAQ'  }}</span>
-        </a>
+	<div class="logo-section" routerLink="/">
+		<img src="assets/logo.png" class="logo" />
+	</div>
+	<mat-nav-list>
+		<a mat-list-item routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+			<mat-icon>home</mat-icon>
+			<span>{{ 'Home' | translate }}</span>
+		</a>
+		<a mat-list-item routerLink="/search" routerLinkActive="active">
+			<mat-icon>search</mat-icon>
+			<span>{{ 'Search Recipes' | translate }}</span>
+		</a>
+		<a mat-list-item routerLink="/faq" routerLinkActive="active">
+			<mat-icon>help</mat-icon>
+			<span>{{ 'FAQ' | translate }}</span>
+		</a>
 
         @if (isLoggedIn) {
             <a mat-list-item routerLink="/my-recipe" routerLinkActive="active">

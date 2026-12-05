@@ -3,7 +3,10 @@
   <div class="profile-header">
     <h2>{{ 'Edit Profile' | translate }}</h2>
     <div class="header-actions">
-      <button class="delete-account" (click)="showDialog = true">{{ 'Delete account' | translate }}</button>
+      <button mat-raised-button color="warn" style="background-color: red; color: white;" (click)="showDialog = true">
+        <mat-icon>delete</mat-icon>
+        {{ 'Delete account' | translate }}
+      </button>
     </div>
     @if (showDialog) {
       <div class="dialog-backdrop">
@@ -11,8 +14,14 @@
           <h3>{{ 'Delete Account' | translate }}</h3>
           <p>{{ 'Are you sure you want to delete your account?' | translate }}</p>
           <div class="dialog-actions">
-            <button (click)="showDialog = false" class="cancel">{{ 'Cancel' | translate }}</button>
-            <button (click)="deleteAccount()" class="confirm">{{ 'Delete' | translate }}</button>
+            <button mat-button (click)="showDialog = false">
+              <mat-icon>cancel</mat-icon>
+              {{ 'Cancel' | translate }}
+            </button>
+            <button mat-raised-button color="warn" (click)="deleteAccount()" style="background-color: red; color: white;">
+              <mat-icon>delete</mat-icon>
+              {{ 'Delete' | translate }}
+            </button>
           </div>
         </div>
       </div>
@@ -57,18 +66,18 @@
             (change)="onAvatarChange($event)" 
             class="avatar-input"
             style="display: none;">
-          <button 
-            mat-stroked-button 
-            color="primary" 
-            (click)="onSelectAvatar()"
-            [disabled]="isUploadingAvatar"
-            class="change-avatar-btn">
-            @if (isUploadingAvatar) {
-              <mat-spinner diameter="16"></mat-spinner>
-            } @else {
-              <mat-icon>photo_camera</mat-icon>
-            }
-          </button>
+           <button 
+             mat-fab 
+             color="primary" 
+             (click)="onSelectAvatar()"
+             [disabled]="isUploadingAvatar"
+             class="change-avatar-btn">
+             @if (isUploadingAvatar) {
+               <mat-spinner diameter="16"></mat-spinner>
+             } @else {
+               <mat-icon>photo_camera</mat-icon>
+             }
+           </button>
         </div>
         <div>
           <h3>{{ profileForm.value.name }}</h3>
@@ -118,11 +127,17 @@
         <!-- ...icon links giữ nguyên... -->
       </div>
 
-      <!-- Buttons -->
-      <div class="form-actions">
-        <button type="submit" class="btn save" [disabled]="profileForm.invalid || (isLoading$ | async)">{{ 'Save' | translate }}</button>
-        <button type="button" class="btn cancel" (click)="onCancel()" [disabled]="isLoading$ | async">{{ 'Cancel' | translate }}</button>
-      </div>
+       <!-- Buttons -->
+       <div class="form-actions">
+         <button mat-raised-button color="primary" type="submit" (click)="onSubmit()" [disabled]="profileForm.invalid || (isLoading$ | async)">
+           <mat-icon>save</mat-icon>
+           {{ 'Save' | translate }}
+         </button>
+         <button mat-button type="button" (click)="onCancel()" style="background-color: #ffffff;" [disabled]="isLoading$ | async">
+           <mat-icon>cancel</mat-icon>
+           {{ 'Cancel' | translate }}
+         </button>
+       </div>
     </form>
 
     <!-- Followers/Following Tabs -->
@@ -158,13 +173,46 @@
         </div>
       }
 
-      <!-- Followers Tab -->
-      @if (activeTab === 'followers' && !(followIsLoading$ | async)) {
-        <div class="followers">
-          @if ((followers$ | async)?.length > 10) {
-            <!-- Use Virtual Scrolling for large follower lists -->
-            <div class="virtual-scroll-container">
-              <cdk-virtual-scroll-viewport [itemSize]="followItemSize" class="follow-viewport">
+                     <!-- Followers Tab -->
+        @if (activeTab === 'followers' && !(followIsLoading$ | async)) {
+          <div class="followers">
+            @if ((followers$ | async)?.length > 10) {
+              <!-- Use Virtual Scrolling for large follower lists -->
+              <div class="virtual-scroll-container">
+                <cdk-virtual-scroll-viewport [itemSize]="followItemSize" class="follow-viewport">
+                  @for (follow of (followers$ | async) || []; track trackByFollowId($index, follow)) {
+                  <div class="social-item">
+                    <img [src]="follow.follower?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
+                    <div class="user-info">
+                      <span class="user-name">{{ follow.follower?.username || ('Unknown User' | translate) }}</span>
+                      <span class="user-bio">{{ follow.follower?.bio || ('No bio available' | translate) }}</span>
+                    </div>
+                    <div class="user-actions">
+                       <button 
+                         mat-raised-button 
+                         color="primary"
+                         (click)="followUser(follow.follower?.id || '')"
+                         [disabled]="followIsLoading$ | async">
+                         @if (followIsLoading$ | async) {
+                           <mat-spinner diameter="16"></mat-spinner>
+                           Following...
+                         } @else {
+                           Follow
+                         }
+                       </button>
+                    </div>
+                  </div>
+                  }
+                  @if (!(followers$ | async) || (followers$ | async)?.length === 0) {
+                    <div class="no-data">
+                      <p>{{ 'No followers yet' | translate }}</p>
+                    </div>
+                  }
+                </cdk-virtual-scroll-viewport>
+              </div>
+            } @else {
+              <!-- Regular scroll for small follower lists -->
+              <div class="regular-follow-list">
                 @for (follow of (followers$ | async) || []; track trackByFollowId($index, follow)) {
                   <div class="social-item">
                     <img [src]="follow.follower?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
@@ -173,17 +221,18 @@
                       <span class="user-bio">{{ follow.follower?.bio || ('No bio available' | translate) }}</span>
                     </div>
                     <div class="user-actions">
-                      <button 
-                        class="follow-btn"
-                        (click)="followUser(follow.follower?.id || '')"
-                        [disabled]="followIsLoading$ | async">
-                        @if (followIsLoading$ | async) {
-                          <span class="loading-spinner"></span>
-                          Following...
-                        } @else {
-                          Follow
-                        }
-                      </button>
+                       <button 
+                         mat-raised-button 
+                         color="primary"
+                         (click)="followUser(follow.follower?.id || '')"
+                         [disabled]="followIsLoading$ | async">
+                         @if (followIsLoading$ | async) {
+                           <mat-spinner diameter="16"></mat-spinner>
+                           Following...
+                         } @else {
+                           Follow
+                         }
+                       </button>
                     </div>
                   </div>
                 }
@@ -192,46 +241,19 @@
                     <p>No followers yet</p>
                   </div>
                 }
-              </cdk-virtual-scroll-viewport>
-            </div>
-          } @else {
-            <!-- Regular scroll for small follower lists -->
-            <div class="regular-follow-list">
-              @for (follow of (followers$ | async) || []; track trackByFollowId($index, follow)) {
-                <div class="social-item">
-                  <img [src]="follow.follower?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
-                  <div class="user-info">
-                    <span class="user-name">{{ follow.follower?.username || ('Unknown User' | translate) }}</span>
-                    <span class="user-bio">{{ follow.follower?.bio || ('No bio available' | translate) }}</span>
-                  </div>
-                  <div class="user-actions">
-                    <button 
-                      class="follow-btn"
-                      (click)="followUser(follow.follower?.id || '')"
-                      [disabled]="followIsLoading$ | async">
-                      {{ 'Follow' | translate }}
-                    </button>
-                  </div>
-                </div>
-              }
-              @if (!(followers$ | async) || (followers$ | async)?.length === 0) {
-                <div class="no-data">
-                  <p>{{ 'No followers yet' | translate }}</p>
-                </div>
-              }
-            </div>
-          }
-        </div>
-      }
+              </div>
+            }
+          </div>
+        }
 
-      <!-- Following Tab -->
-      @if (activeTab === 'following' && !(followIsLoading$ | async)) {
-        <div class="following">
-          @if ((following$ | async)?.length > 10) {
-            <!-- Use Virtual Scrolling for large following lists -->
-            <div class="virtual-scroll-container">
-              <cdk-virtual-scroll-viewport [itemSize]="followItemSize" class="follow-viewport">
-                @for (follow of (following$ | async) || []; track trackByFollowId($index, follow)) {
+                     <!-- Following Tab -->
+        @if (activeTab === 'following' && !(followIsLoading$ | async)) {
+          <div class="following">
+            @if ((following$ | async)?.length > 10) {
+              <!-- Use Virtual Scrolling for large following lists -->
+              <div class="virtual-scroll-container">
+                <cdk-virtual-scroll-viewport [itemSize]="followItemSize" class="follow-viewport">
+                  @for (follow of (following$ | async) || []; track trackByFollowId($index, follow)) {
                   <div class="social-item">
                     <img [src]="follow.following?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
                     <div class="user-info">
@@ -239,23 +261,24 @@
                       <span class="user-bio">{{ follow.following?.bio || ('No bio available' | translate) }}</span>
                     </div>
                     <div class="user-actions">
-                      <button 
-                        class="unfollow-btn"
-                        (click)="unfollowUser(follow.following?.id || '')"
-                        [disabled]="followIsLoading$ | async">
-                        @if (followIsLoading$ | async) {
-                          <span class="loading-spinner"></span>
-                          Unfollowing...
-                        } @else {
-                          Unfollow
-                        }
-                      </button>
+                       <button 
+                         mat-stroked-button 
+                         color="warn"
+                         (click)="unfollowUser(follow.following?.id || '')"
+                         [disabled]="followIsLoading$ | async">
+                         @if (followIsLoading$ | async) {
+                           <mat-spinner diameter="16"></mat-spinner>
+                           {{ 'Unfollowing...' | translate }}
+                         } @else {
+                           {{ 'Unfollow' | translate }}
+                         }
+                       </button>
                     </div>
                   </div>
                 }
                 @if (!(following$ | async) || (following$ | async)?.length === 0) {
                   <div class="no-data">
-                    <p>Not following anyone yet</p>
+                    <p>{{ 'Not following anyone yet' | translate }}</p>
                   </div>
                 }
               </cdk-virtual-scroll-viewport>
@@ -271,12 +294,18 @@
                     <span class="user-bio">{{ follow.following?.bio || ('No bio available' | translate) }}</span>
                   </div>
                   <div class="user-actions">
-                    <button 
-                      class="unfollow-btn"
-                      (click)="unfollowUser(follow.following?.id || '')"
-                      [disabled]="followIsLoading$ | async">
-                      {{ 'Unfollow' | translate }}
-                    </button>
+                     <button 
+                       mat-stroked-button 
+                       color="warn"
+                       (click)="unfollowUser(follow.following?.id || '')"
+                       [disabled]="followIsLoading$ | async">
+                       @if (followIsLoading$ | async) {
+                         <mat-spinner diameter="16"></mat-spinner>
+                         {{ 'Unfollowing...' | translate }}
+                       } @else {
+                         {{ 'Unfollow' | translate }}
+                       }
+                     </button>
                   </div>
                 </div>
               }
@@ -289,6 +318,7 @@
           }
         </div>
       }
+
     </div>
   }
 </div>

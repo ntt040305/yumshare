@@ -73,8 +73,10 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   carouselImages: string[] = [
     'https://d3design.vn/uploads/Food_menu_web_banner_social_media_banner_template_Free_Psd7.jpg',
-    'https://beptueu.vn/hinhanh/tintuc/top-15-hinh-anh-mon-an-ngon-viet-nam-khien-ban-khong-the-roi-mat-1.jpg',
-    'https://img.pikbest.com/templates/20240714/delicious-food-menu-facebook-cover-and-web-banner-template_10667180.jpg!w700wp',
+    'https://cms.piklab.vn/resources/Tai%20nguyen%20Piklab/File%20design%20TMDT/piklab539.jpg',
+    // 'https://img.pikbest.com/templates/20240714/delicious-food-menu-facebook-cover-and-web-banner-template_10667180.jpg!w700wp',
+    'https://www.brantbeacon.ca/wp-content/uploads/2024/02/https___cdn.evbuc_.com_images_666355159_279435315055_1_original.jpeg'
+
   ];
 
   currentImageIndex = 0;

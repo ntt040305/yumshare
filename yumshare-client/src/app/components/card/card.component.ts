@@ -236,7 +236,7 @@ export class CardComponent implements OnInit, OnDestroy, OnChanges {
     const message = 'You need to login to add dishes to your favorites list!';
     
     // Show snackbar with action button (giống như trong comment component)
-    this.snackBar.open(message, 'Login', {
+    this.snackBar.open(message, 'Close', {
       duration: 4000,
       panelClass: ['warning-snackbar']
     });

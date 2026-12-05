@@ -15,6 +15,7 @@ import { AuthModel } from '../../models/auth.model';
 import { User } from '../../models';
 import * as AuthActions from '../../ngrx/auth/auth.actions';
 import * as AuthSelectors from '../../ngrx/auth/auth.selectors';
+import * as FollowActions from '../../ngrx/follow/follow.actions';
 import { Subscription, Observable } from 'rxjs';
 import { Auth } from '@angular/fire/auth';
 import { NotificationService } from '../../services/notification/notification.service';
@@ -45,8 +46,6 @@ export class NavBarComponent implements OnInit, OnDestroy {
   userAvatar = '';
   mineProfile: User | null = null;
 
-  searchQuery = '';
-  showSuggestions = false;
   messageCount$!: Observable<number>;
   notificationCount$!: Observable<number>;
   currentLang: string = 'en';
@@ -110,53 +109,16 @@ export class NavBarComponent implements OnInit, OnDestroy {
 
   onToggleSidebar() { this.toggleSidebar.emit(); }
 
-  onSearch() {
-    if (this.searchQuery?.trim()) {
-      this.router.navigate(['/search'], { queryParams: { q: this.searchQuery } });
-      this.showSuggestions = false;
-    }
-  }
-
-  onSearchInput() {
-    // Show suggestions when typing
-    this.showSuggestions = this.searchQuery.length > 0;
-  }
-
-  clearSearch() {
-    this.searchQuery = '';
-    this.showSuggestions = false;
-  }
-
-  quickSearch(term: string) {
-    this.searchQuery = term;
-    this.onSearch();
-  }
-
-  onSearchFocus() {
-    this.showSuggestions = true;
-  }
-
-  onSearchBlur() {
-    // Delay hiding suggestions to allow clicking on them
-    setTimeout(() => {
-      this.showSuggestions = false;
-    }, 200);
+  openSearchModal() {
+    this.router.navigate(['/search']);
   }
 
   private setupKeyboardShortcuts() {
     document.addEventListener('keydown', (event) => {
-      // Ctrl+K to focus search
+      // Ctrl+K to open search
       if (event.ctrlKey && event.key === 'k') {
         event.preventDefault();
-        const searchInput = document.querySelector('.search input') as HTMLInputElement;
-        if (searchInput) {
-          searchInput.focus();
-        }
-      }
-      
-      // Escape to clear search
-      if (event.key === 'Escape' && this.searchQuery) {
-        this.clearSearch();
+        this.openSearchModal();
       }
     });
   }
@@ -202,12 +164,14 @@ export class NavBarComponent implements OnInit, OnDestroy {
     try {
       // Đăng xuất khỏi Firebase trước
       await this.auth.signOut();
-      // Sau đó clear auth state
+      // Sau đó clear auth state và follow state
       this.store.dispatch(AuthActions.clearAuthState());
+      this.store.dispatch(FollowActions.clearFollowState());
     } catch (error) {
       console.error('Logout error:', error);
-      // Nếu có lỗi, vẫn clear auth state
+      // Nếu có lỗi, vẫn clear auth state và follow state
       this.store.dispatch(AuthActions.clearAuthState());
+      this.store.dispatch(FollowActions.clearFollowState());
     }
   }
 
@@ -220,9 +184,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
     }
   }
 
-  onLogin() {
-    // Open login dialog or navigate to login page
-  }
+
 
   onProfile() {
     this.router.navigate(['/profile'], { queryParams: { userName: this.userName } });

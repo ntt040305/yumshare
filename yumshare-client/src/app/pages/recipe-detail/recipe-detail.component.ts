@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FormsModule } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { LazyImageDirective } from '../../directives/lazy-image/lazy-image.directive';
 import { LoadingComponent } from '../../components/loading/loading.component';
@@ -52,8 +53,8 @@ import { TranslatePipe } from '@ngx-translate/core';
     ScrollingModule,
     SafePipe,
     LazyImageDirective,
-    LoadingComponent
-    ,TranslatePipe
+    LoadingComponent,
+    TranslatePipe
   ],
   templateUrl: './recipe-detail.component.html',
   styleUrl: './recipe-detail.component.scss'
@@ -91,13 +92,13 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
 
   // Local state
   recipeId: string = '';
-  isFollowed = false;
 
   constructor(
     private store: Store,
     private route: ActivatedRoute,
     private router: Router,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private translate: TranslateService
   ) {
     // Initialize observables
     this.recipe$ = this.store.select(selectRecipeById);
@@ -154,11 +155,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     });
     this.subscriptions.push(routeSub);
 
-    // Subscribe to follow state
-    const followSub = this.isFollowing$.subscribe(isFollowing => {
-      this.isFollowed = isFollowing;
-    });
-    this.subscriptions.push(followSub);
+    // No need to subscribe to follow state since we're using it directly in template
     
     // Subscribe to current user changes and reload likes when user changes
     const userChangeSub = this.currentUser$.subscribe(user => {
@@ -175,7 +172,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     // Handle recipe errors
     const recipeErrorSub = this.recipeError$.subscribe(error => {
       if (error) {
-        this.snackBar.open(`Error loading recipe: ${error}`, 'Close', { duration: 3000 });
+        this.snackBar.open(`${this.translate.instant('Error loading recipe')}: ${error}`, this.translate.instant('Close'), { duration: 3000 });
       }
     });
     this.subscriptions.push(recipeErrorSub);
@@ -183,7 +180,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     // Handle comment errors
     const commentErrorSub = this.commentsError$.subscribe(error => {
       if (error) {
-        this.snackBar.open(`Error loading comments: ${error}`, 'Close', { duration: 3000 });
+        this.snackBar.open(`${this.translate.instant('Error loading comments')}: ${error}`, this.translate.instant('Close'), { duration: 3000 });
       }
     });
     this.subscriptions.push(commentErrorSub);
@@ -243,7 +240,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
 
     const followToggleSub = this.currentUser$.pipe(take(1)).subscribe((currentUser: any) => {
       if (!currentUser || !currentUser.uid) {
-        this.snackBar.open('Please Login to follow user!', 'Login', {
+        this.snackBar.open(this.translate.instant('Please Login to follow user!'), this.translate.instant('Close'), {
           duration: 4000,
           panelClass: ['warning-snackbar']
         });
@@ -276,7 +273,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
   toggleLike(): void {
     const toggleLikeSub = this.currentUser$.pipe(take(1)).subscribe(user => {
       if (!user || !user.uid) {
-        this.snackBar.open('Please Login to like recipe!', 'Login', {
+        this.snackBar.open(this.translate.instant('Please Login to like recipe!'), this.translate.instant('Close'), {
           duration: 2000,
           panelClass: ['warning-snackbar']
         });
@@ -292,7 +289,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
   }
 
   onLoginRequired(): void {
-    this.snackBar.open('Please Login to follow user!', 'Login', {
+    this.snackBar.open(this.translate.instant('Please Login to follow user!'), this.translate.instant('Close'), {
       duration: 4000,
       panelClass: ['warning-snackbar']
     });
@@ -419,17 +416,25 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
   private getYouTubeEmbedUrl(url: string): string {
     let videoId = '';
 
+    // Handle different YouTube URL formats
     if (url.includes('youtube.com/watch?v=')) {
       videoId = url.split('v=')[1]?.split('&')[0] || '';
     } else if (url.includes('youtu.be/')) {
       videoId = url.split('youtu.be/')[1]?.split('?')[0] || '';
     } else if (url.includes('youtube.com/embed/')) {
       videoId = url.split('embed/')[1]?.split('?')[0] || '';
+    } else if (url.includes('youtube.com/v/')) {
+      videoId = url.split('v/')[1]?.split('?')[0] || '';
+    }
+
+    // Clean video ID (remove any extra characters)
+    if (videoId) {
+      videoId = videoId.replace(/[^a-zA-Z0-9_-]/g, '');
     }
 
     if (videoId) {
-      // YouTube - no autoplay, with controls
-      return `https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&controls=1&loop=0&mute=0`;
+      // YouTube embed URL with proper parameters
+      return `https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&controls=1&loop=0&mute=0&showinfo=0&iv_load_policy=3`;
     }
 
     return url;
@@ -453,23 +458,17 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     return 'video';
   }
 
-  /**
-   * Get video attributes based on video type
-   */
-  getVideoAttributes(url: string): any {
-    if (this.isYouTubeUrl(url)) {
-      return {
-        frameborder: '0',
-        allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
-        allowfullscreen: true
-      };
-    }
-    
-    return {
-      controls: true,
-      preload: 'metadata',
-      playsinline: true
-    };
+
+  // Iframe event handlers
+  onIframeLoad(): void {
+    // YouTube iframe loaded successfully
+  }
+
+  onIframeError(): void {
+    this.snackBar.open(this.translate.instant('Failed to load video. Please check the URL.'), this.translate.instant('Close'), {
+      duration: 3000,
+      panelClass: ['error-snackbar']
+    });
   }
 
   // TrackBy functions for virtual scrolling performance

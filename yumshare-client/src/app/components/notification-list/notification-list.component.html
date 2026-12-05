@@ -66,7 +66,7 @@
 
             <!-- Notification Content -->
             <div class="notification-content">
-              <p class="notification-text">{{ notification.content | translate }}</p>
+              <p class="notification-text">{{ getTranslatedNotificationContent(notification) }}</p>
               <div class="notification-meta">
                 <span class="notification-time">
                   {{ notification.created_at | localTime:'full' }}
