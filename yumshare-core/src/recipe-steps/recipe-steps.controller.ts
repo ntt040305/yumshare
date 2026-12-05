@@ -2,6 +2,7 @@ import { Controller, Post, Get, Put, Delete, Param, Body, UseInterceptors, Uploa
 import { RateLimit, RateLimits } from '../common/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { IMAGE_UPLOAD, VIDEO_UPLOAD } from '../common/upload-limits';
 import { RecipeStepsService } from './recipe-steps.service';
 import { CreateRecipeStepDto } from './dto/create-recipe-step.dto';
 import { UpdateRecipeStepDto } from './dto/update-recipe-step.dto';
@@ -55,7 +56,7 @@ export class RecipeStepsController {
   }
 
   @Post(':stepId/image')
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(FileInterceptor('image', IMAGE_UPLOAD))
   async uploadStepImage(
     @Param('stepId') stepId: string,
     @UploadedFile(
@@ -76,7 +77,7 @@ export class RecipeStepsController {
   }
 
   @Post(':stepId/video')
-  @UseInterceptors(FileInterceptor('video'))
+  @UseInterceptors(FileInterceptor('video', VIDEO_UPLOAD))
   async uploadStepVideo(
     @Param('stepId') stepId: string,
     @UploadedFile(

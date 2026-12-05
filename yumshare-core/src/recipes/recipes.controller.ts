@@ -1,5 +1,6 @@
 import { Controller, Post, Get, Param, Delete, Body,  UseInterceptors, UploadedFile, ParseFilePipe, MaxFileSizeValidator, FileTypeValidator, Query, UploadedFiles, Put, Req, UseGuards } from '@nestjs/common';
 import { FileFieldsInterceptor, FileInterceptor } from '@nestjs/platform-express';
+import { IMAGE_UPLOAD, VIDEO_UPLOAD } from '../common/upload-limits';
 import { RecipesService } from './recipes.service';
 import { CreateRecipeDto } from './dto/create-recipe.dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto/update-recipe.dto';
@@ -25,7 +26,7 @@ export class RecipesController {
     FileFieldsInterceptor([
       { name: 'image', maxCount: 1 },
       { name: 'video', maxCount: 1 },
-    ]),
+    ], VIDEO_UPLOAD),
   )
   async createWithFiles(
     @Body() createRecipeDto: CreateRecipeDto,
@@ -97,7 +98,7 @@ export class RecipesController {
     FileFieldsInterceptor([
       { name: 'image', maxCount: 1 },
       { name: 'video', maxCount: 1 },
-    ]),
+    ], VIDEO_UPLOAD),
   )
   async updateWithFiles(
     @Param('id') id: string,
@@ -128,7 +129,7 @@ export class RecipesController {
   }
 
   @Post(':id/video')
-  @UseInterceptors(FileInterceptor('video'))
+  @UseInterceptors(FileInterceptor('video', VIDEO_UPLOAD))
   async uploadVideo(
     @Param('id') id: string,
     @UploadedFile(
@@ -152,7 +153,7 @@ export class RecipesController {
 
 
   @Post(':id/image')
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(FileInterceptor('image', IMAGE_UPLOAD))
   async uploadImage(
     @Param('id') id: string,
     @UploadedFile(

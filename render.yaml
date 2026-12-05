@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_OPTIONS # keep Node under the 512MB free-tier limit
+        value: --max-old-space-size=384
       - key: CORS_ORIGIN # e.g. https://<project>.web.app,https://<project>.firebaseapp.com
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT # full service-account JSON on one line

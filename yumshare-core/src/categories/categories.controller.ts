@@ -1,5 +1,6 @@
 import { Controller, Post, Get, Put, Delete, Param, Body, Query, UseInterceptors, UploadedFile, ParseFilePipe, MaxFileSizeValidator, FileTypeValidator, UseGuards } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { IMAGE_UPLOAD } from '../common/upload-limits';
 import { CategoriesService } from './categories.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
@@ -67,7 +68,7 @@ export class CategoriesController {
   }
 
   @Post(':id/image')
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(FileInterceptor('image', IMAGE_UPLOAD))
   async uploadCategoryImage(
     @Param('id') id: string,
     @UploadedFile(

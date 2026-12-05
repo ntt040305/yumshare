@@ -1,5 +1,6 @@
 import { Controller, Headers, Get, Post, Body, Put, Param, Delete, HttpException, HttpStatus, Query, UseGuards, UseInterceptors, UploadedFile, ParseFilePipe, MaxFileSizeValidator, FileTypeValidator } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { IMAGE_UPLOAD } from '../common/upload-limits';
 import { AuthService } from './auth.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -109,7 +110,7 @@ export class AuthController {
   }
 
   @Post(':id/avatar')
-  @UseInterceptors(FileInterceptor('avatar'))
+  @UseInterceptors(FileInterceptor('avatar', IMAGE_UPLOAD))
   async uploadAvatar(
     @Param('id') id: string,
     @UploadedFile(
