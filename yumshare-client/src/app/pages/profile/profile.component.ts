@@ -58,7 +58,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
   profileForm: FormGroup;
   showDialog = false;
   introduce = "I'm master chef";
-  avatarUrl: string | null = 'https://via.placeholder.com/80';
+  avatarUrl: string | null = 'assets/default-avatar.svg';
   activeTab: 'followers' | 'following' = 'followers';
   currentUserId: string | null = null;
   isEditingBio = false;
@@ -276,7 +276,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
               this.showError('Failed to upload avatar. Please try again.');
               // Reset to original avatar on error
               this.mineProfile$.subscribe(profile => {
-                this.avatarUrl = profile?.avatar_url || 'https://via.placeholder.com/80';
+                this.avatarUrl = profile?.avatar_url || 'assets/default-avatar.svg';
               });
               this.isUploadingAvatar = false;
             }
@@ -398,7 +398,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
       if (profile && profile.avatar_url) {
         this.avatarUrl = profile.avatar_url;
       } else {
-        this.avatarUrl = 'https://via.placeholder.com/80';
+        this.avatarUrl = 'assets/default-avatar.svg';
       }
       
       // Always use profile bio, fallback to default if empty

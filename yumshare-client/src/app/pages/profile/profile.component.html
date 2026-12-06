@@ -1,9 +1,9 @@
-<div class="profile-edit" style="user-select: none;">
+<div class="profile-edit">
   <!-- Header -->
   <div class="profile-header">
     <h2>{{ 'Edit Profile' | translate }}</h2>
     <div class="header-actions">
-      <button mat-raised-button color="warn" style="background-color: red; color: white;" (click)="showDialog = true">
+      <button class="danger-btn" (click)="showDialog = true">
         <mat-icon>delete</mat-icon>
         {{ 'Delete account' | translate }}
       </button>
@@ -18,7 +18,7 @@
               <mat-icon>cancel</mat-icon>
               {{ 'Cancel' | translate }}
             </button>
-            <button mat-raised-button color="warn" (click)="deleteAccount()" style="background-color: red; color: white;">
+            <button class="danger-btn filled" (click)="deleteAccount()">
               <mat-icon>delete</mat-icon>
               {{ 'Delete' | translate }}
             </button>
@@ -51,7 +51,7 @@
       <div class="avatar-section">
         <div class="avatar-container">
           <div class="avatar-wrapper">
-            <img [src]="avatarUrl || 'https://via.placeholder.com/80'" alt="Avatar" class="avatar">
+            <img [src]="avatarUrl || 'assets/default-avatar.svg'" alt="Avatar" class="avatar">
             @if (isUploadingAvatar) {
               <div class="upload-overlay">
                 <mat-spinner diameter="30"></mat-spinner>
@@ -133,7 +133,7 @@
            <mat-icon>save</mat-icon>
            {{ 'Save' | translate }}
          </button>
-         <button mat-button type="button" (click)="onCancel()" style="background-color: #ffffff;" [disabled]="isLoading$ | async">
+         <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading$ | async">
            <mat-icon>cancel</mat-icon>
            {{ 'Cancel' | translate }}
          </button>
@@ -182,7 +182,7 @@
                 <cdk-virtual-scroll-viewport [itemSize]="followItemSize" class="follow-viewport">
                   @for (follow of (followers$ | async) || []; track trackByFollowId($index, follow)) {
                   <div class="social-item">
-                    <img [src]="follow.follower?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
+                    <img [src]="follow.follower?.avatar_url || 'assets/default-avatar.svg'" alt="Avatar" class="small-avatar">
                     <div class="user-info">
                       <span class="user-name">{{ follow.follower?.username || ('Unknown User' | translate) }}</span>
                       <span class="user-bio">{{ follow.follower?.bio || ('No bio available' | translate) }}</span>
@@ -215,7 +215,7 @@
               <div class="regular-follow-list">
                 @for (follow of (followers$ | async) || []; track trackByFollowId($index, follow)) {
                   <div class="social-item">
-                    <img [src]="follow.follower?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
+                    <img [src]="follow.follower?.avatar_url || 'assets/default-avatar.svg'" alt="Avatar" class="small-avatar">
                     <div class="user-info">
                       <span class="user-name">{{ follow.follower?.username || ('Unknown User' | translate) }}</span>
                       <span class="user-bio">{{ follow.follower?.bio || ('No bio available' | translate) }}</span>
@@ -255,7 +255,7 @@
                 <cdk-virtual-scroll-viewport [itemSize]="followItemSize" class="follow-viewport">
                   @for (follow of (following$ | async) || []; track trackByFollowId($index, follow)) {
                   <div class="social-item">
-                    <img [src]="follow.following?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
+                    <img [src]="follow.following?.avatar_url || 'assets/default-avatar.svg'" alt="Avatar" class="small-avatar">
                     <div class="user-info">
                       <span class="user-name">{{ follow.following?.username || ('Unknown User' | translate) }}</span>
                       <span class="user-bio">{{ follow.following?.bio || ('No bio available' | translate) }}</span>
@@ -288,7 +288,7 @@
             <div class="regular-follow-list">
               @for (follow of (following$ | async) || []; track trackByFollowId($index, follow)) {
                 <div class="social-item">
-                  <img [src]="follow.following?.avatar_url || 'https://via.placeholder.com/40'" alt="Avatar" class="small-avatar">
+                  <img [src]="follow.following?.avatar_url || 'assets/default-avatar.svg'" alt="Avatar" class="small-avatar">
                   <div class="user-info">
                     <span class="user-name">{{ follow.following?.username || ('Unknown User' | translate) }}</span>
                     <span class="user-bio">{{ follow.following?.bio || ('No bio available' | translate) }}</span>
