@@ -1,259 +1,79 @@
-// ===== SIDE BAR COMPONENT - USING DESIGN SYSTEM =====
-@use '../../shared/mixins' as *;
-
+// Sidebar: flat, one tone, an active item shown by a filled shape (no gradients, borders or shadows)
 .sidebar {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-variant) 100%);
+  background: var(--surface-variant);
   overflow-y: auto;
-  box-shadow: var(--shadow-medium);
-  border-right: 1px solid var(--primary-lighter);
-  
-  // Custom scrollbar styles
-  &::-webkit-scrollbar {
-    width: var(--spacing-sm);
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: var(--primary-lightest);
-    border-radius: var(--radius-sm);
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: var(--primary-lighter);
-    border-radius: var(--radius-sm);
-    
-    &:hover {
-      background: var(--primary-light);
-    }
-  }
+  scrollbar-width: thin;
 }
 
 .logo-section {
-  padding: var(--spacing-lg) var(--spacing-lg);
+  padding: var(--spacing-lg);
   text-align: center;
-  border-bottom: 2px solid var(--primary-lighter);
-  background: linear-gradient(135deg, var(--primary-lightest) 0%, var(--primary-lighter) 100%);
-  position: relative;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
-    border-radius: 1px;
-  }
+  cursor: pointer;
 
   .logo {
-    max-width: 180px;
-    max-height: 80px;
-    filter: drop-shadow(0 2px 8px var(--shadow-light));
-    transition: transform var(--animation-duration-fast) var(--animation-easing);
-    
-    &:hover {
-      transform: scale(1.05);
-    }
+    max-width: 96px;
+    height: auto;
+    border-radius: var(--radius-lg);
   }
 }
 
 mat-nav-list {
-  flex: 1;
-  padding: var(--spacing-md) var(--spacing-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: 4px;
+  padding: var(--spacing-sm) var(--spacing-md);
 
   a[mat-list-item] {
-    height: 52px;
-    border-radius: var(--radius-xl);
+    height: 48px;
     padding: 0 var(--spacing-md);
-    transition: all var(--animation-duration-normal) var(--animation-easing);
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-direction: row;
-    position: relative;
-    overflow: hidden;
-    
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(141, 198, 63, 0.1), transparent);
-      transition: left 0.6s ease;
-    }
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease;
 
     &:hover {
-      background: linear-gradient(135deg, var(--primary-lightest) 0%, var(--primary-lighter) 100%);
-      box-shadow: var(--shadow-medium);
-      transform: scale(1.02) translateX(var(--spacing-xs));
-      
-      &::before {
-        left: 100%;
-      }
-      
-      mat-icon {
-        color: var(--primary) !important;
-        transform: scale(1.1);
-      }
-      
-      span {
-        color: var(--primary-dark) !important;
-        font-weight: var(--mat-sys-bold-font-weight);
-      }
-    }
-
-    &:active {
-      transform: scale(0.98);
-    }
-
-    mat-icon {
-      margin-right: var(--spacing-md);
-      color: var(--text-muted);
-      font-size: 22px;
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      transition: all var(--animation-duration-fast) var(--animation-easing);
-      filter: drop-shadow(0 1px 2px var(--shadow-light));
-    }
-
-    span {
-      font-size: 15px;
-      color: var(--text-secondary);
-      flex: 1;
-      transition: all var(--animation-duration-fast) var(--animation-easing);
-      font-weight: var(--mat-sys-medium-font-weight);
-      letter-spacing: 0.2px;
+      background: var(--primary-lightest);
     }
 
     &.active {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      box-shadow: var(--shadow-strong);
-      transform: translateX(var(--spacing-xs));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      
-      &::after {
-        content: '';
-        position: absolute;
-        right: -1px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 4px;
-        height: 24px;
-        background: #fff;
-        border-radius: 2px 0 0 2px;
-        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
-      }
+      background: var(--primary-lighter);
 
-      mat-icon,
-      span {
-        color: white !important;
-        font-weight: var(--mat-sys-bold-font-weight);
-        text-shadow: 0 1px 2px var(--shadow-light);
-      }
-    }
-  }
-}
-
-// Override Material Design classes để có display: flex
-::ng-deep .mat-mdc-list-item-unscoped-content {
-  display: flex !important;
-}
-
-::ng-deep .mdc-list-item__primary-text {
-  display: flex !important;
-}
-
-.logout-section {
-  padding: var(--spacing-lg) var(--spacing-md);
-  border-top: 2px solid var(--primary-lighter);
-  background: linear-gradient(135deg, var(--primary-lightest) 0%, var(--primary-lighter) 100%);
-  position: relative;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
-    border-radius: 1px;
-  }
-
-  .logout-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-direction: row;
-    transition: all var(--animation-duration-normal) var(--animation-easing);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-sm) var(--spacing-md);
-    position: relative;
-    overflow: hidden;
-    
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(220, 53, 69, 0.1), transparent);
-      transition: left 0.6s ease;
-    }
-
-    &:hover {
-      transform: scale(1.02);
-      box-shadow: var(--shadow-medium);
-      
-      &::before {
-        left: 100%;
-      }
-      
+      span,
       mat-icon {
-        color: var(--primary) !important;
-        transform: scale(1.1);
+        color: var(--text-primary);
       }
-      
-      span {
-        color: var(--error) !important;
-        font-weight: var(--mat-sys-bold-font-weight);
-      }
-    }
 
-    &:active {
-      transform: scale(0.98);
+      span {
+        font-weight: 600;
+      }
     }
 
     mat-icon {
-      margin-right: var(--spacing-sm);
+      flex-shrink: 0;
       width: 20px;
       height: 20px;
-      flex-shrink: 0;
-      transition: all var(--animation-duration-fast) var(--animation-easing);
+      margin-right: var(--spacing-sm);
       color: var(--text-muted);
     }
 
     span {
       flex: 1;
-      transition: all var(--animation-duration-fast) var(--animation-easing);
+      font-weight: 500;
       color: var(--text-secondary);
-      font-weight: var(--mat-sys-medium-font-weight);
-      letter-spacing: 0.2px;
     }
+  }
+}
+
+.logout-section {
+  margin-top: auto;
+  padding: var(--spacing-md);
+
+  .logout-btn {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -261,44 +81,34 @@ mat-nav-list {
 :host-context(.sidebar-mini) .sidebar {
   .logo-section {
     padding: var(--spacing-md) 0;
-    .logo { max-width: 40px; height: 40px; }
+
+    .logo {
+      max-width: 40px;
+      height: 40px;
+    }
   }
 
   mat-nav-list a[mat-list-item] {
     justify-content: center;
-    mat-icon { margin: 0; }
-    span { display: none; }
+
+    mat-icon {
+      margin: 0;
+    }
+
+    span {
+      display: none;
+    }
   }
 
   .logout-btn {
     justify-content: center;
-    span { display: none; }
-    mat-icon { margin: 0; }
-  }
-}
 
-/* ---------- Responsive ---------- */
-@media (max-width: 768px) {
-  .sidebar {
-    box-shadow: var(--shadow-medium);
-  }
-  
-  .logo-section {
-    padding: var(--spacing-lg) var(--spacing-md);
-  }
-  
-  mat-nav-list {
-    padding: var(--spacing-sm) var(--spacing-sm);
-    gap: var(--spacing-xs);
-    
-    a[mat-list-item] {
-      height: 48px;
-      border-radius: var(--radius-lg);
-      padding: 0 var(--spacing-sm);
+    span {
+      display: none;
     }
-  }
-  
-  .logout-section {
-    padding: var(--spacing-md) var(--spacing-sm);
+
+    mat-icon {
+      margin: 0;
+    }
   }
 }

@@ -81,22 +81,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (snk) this.store.dispatch(recipeActions.getRecipesByCategorySnacks({ categoryId: snk }));
   }
 
-  carouselImages: string[] = [
-    'https://d3design.vn/uploads/Food_menu_web_banner_social_media_banner_template_Free_Psd7.jpg',
-    'https://cms.piklab.vn/resources/Tai%20nguyen%20Piklab/File%20design%20TMDT/piklab539.jpg',
-    // 'https://img.pikbest.com/templates/20240714/delicious-food-menu-facebook-cover-and-web-banner-template_10667180.jpg!w700wp',
-    'https://www.brantbeacon.ca/wp-content/uploads/2024/02/https___cdn.evbuc_.com_images_666355159_279435315055_1_original.jpeg'
-
-  ];
-
-  currentImageIndex = 0;
-  private intervalId: any;
-
   ngOnInit() {
-    this.intervalId = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-
     this.subscriptions.push(
       this.category$.subscribe(categories => this.loadSections(categories))
     );
@@ -175,19 +160,28 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
     this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
-  nextImage() {
-    this.currentImageIndex = (this.currentImageIndex + 1) % this.carouselImages.length;
+  explore() {
+    this.router.navigate(['/search']).then();
   }
 
-  prevImage() {
-    this.currentImageIndex =
-      (this.currentImageIndex - 1 + this.carouselImages.length) % this.carouselImages.length;
+  // Local photos per category name; categories without one render as a flat tile
+  private readonly categoryImages: [RegExp, string][] = [
+    [/main/i, 'photo-2.jpg'],
+    [/appetizer|starter/i, 'photo-4.jpg'],
+    [/soup/i, 'soup.jpg'],
+    [/salad/i, 'salad.jpg'],
+    [/dessert/i, 'cat-dessert.jpg'],
+    [/bever|drink/i, 'photo-3.jpg'],
+    [/breakfast/i, 'photo-5.jpg'],
+    [/snack/i, 'cat-snack.jpg'],
+  ];
+
+  categoryImage(name: string): string | null {
+    const hit = this.categoryImages.find(([re]) => re.test(name));
+    return hit ? `url(assets/${hit[1]})` : null;
   }
 
   nextTodayDish() {

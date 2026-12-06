@@ -34,7 +34,7 @@
         <mat-card-actions class="card-footer">
           <div class="user-info">
             <div class="avatar-container">
-              <img [src]="item.user?.avatar_url" alt="{{ item.user?.username }}" />
+              <img [src]="item.user?.avatar_url || 'assets/default-avatar.svg'" alt="{{ item.user?.username }}" />
             </div>
             <span class="username">{{ item.user?.username }}</span>
           </div>

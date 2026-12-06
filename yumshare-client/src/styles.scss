@@ -1501,3 +1501,21 @@ Global scroll behavior for better UX:
   .flex-desktop { display: flex !important; }
   .flex-row-desktop { flex-direction: row !important; }
 }
+
+// ===== MINIMALIST LAYOUT TOKENS =====
+:root {
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --section-gap: clamp(48px, 7vw, 96px);
+  --content-max: 1200px;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}

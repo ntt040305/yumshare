@@ -1,128 +1,68 @@
-// ===== NAV BAR COMPONENT - USING DESIGN SYSTEM =====
-@use '../../shared/mixins' as *;
-
+// Minimal bar: flat, one tone, no border or shadow
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-md);
   width: 100%;
-  padding: 12px 24px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
+  padding: 14px var(--page-gutter, 24px);
+  background: var(--background);
 }
 
-// Three-section layout
-.left-section {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-}
-
-.center-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 auto;
-}
-
+.left-section,
 .right-section {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
   flex: 0 0 auto;
 }
-.custom-lang-toggle {
-  display: flex;
-  width: 70px;
-  height: 32px;
-  background: var(--surface-variant);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  cursor: pointer;
+
+.right-section {
+  gap: 4px;
+}
+
+.center-section {
+  flex: 1 1 auto;
+}
+
+.brand {
+  display: none; // the sidebar logo covers desktop
+
   align-items: center;
-  justify-content: space-between;
-  user-select: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
+  gap: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 
-  &:hover {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  img {
+    border-radius: var(--radius-md);
+    object-fit: cover;
   }
 
-  .toggle-option {
-    flex: 1 1 0;
-    text-align: center;
-    line-height: 30px;
-    font-weight: 600;
-    font-size: 11px;
-    color: var(--text-secondary);
-    transition: all 0.2s ease;
-    
-    &.active {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    }
-  }
-}
-// Search icon button
-.search-icon-btn {
-  @include button-base;
-  border-radius: var(--radius-round);
-  background: transparent;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    background: var(--primary-lighter);
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-  
-  &:hover mat-icon {
-    color: var(--primary) !important;
-    transform: scale(1.1);
+  &:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
   }
 }
 
-// Right section action buttons
 .right-section button[mat-icon-button] {
-  @include button-base;
-  border-radius: var(--radius-round);
-  background: transparent;
-  position: relative;
-  transition: all 0.2s ease;
-}
+  color: var(--text-primary);
+  transition: background-color 0.15s ease;
 
-.right-section button[mat-icon-button]:hover,
-.right-section button[mat-icon-button]:focus {
-  background: var(--primary-lighter);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  border: none;
-  outline: none;
-  border-radius: var(--radius-round);
-  transform: translateY(-1px);
-}
-
-.right-section button[mat-icon-button]:hover mat-icon,
-.right-section button[mat-icon-button]:focus mat-icon {
-  color: var(--primary) !important;
-  transform: scale(1.1);
-}
-
-.right-section button[mat-icon-button]:active {
-  border-radius: var(--radius-round);
-  transform: scale(0.97);
+  &:hover,
+  &:focus-visible {
+    background: var(--primary-lighter);
+  }
 }
 
 .avatar-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-round);
-  overflow: hidden;
+  width: 40px;
+  height: 40px;
   padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-round);
 }
 
 .avatar {
@@ -132,50 +72,28 @@
   border-radius: var(--radius-round);
 }
 
-/* Nút Add new recipe */
-.btn-add {
-  @include button-primary;
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  font: var(--mat-sys-body-small);
-  font-weight: var(--mat-sys-medium-font-weight);
-}
+.custom-lang-toggle {
+  display: flex;
+  align-items: center;
+  margin-left: var(--spacing-sm);
+  padding: 3px;
+  background: var(--surface-variant);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
 
-/* Nút Login */
-.btn-login {
-  @include button-secondary;
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  font: var(--mat-sys-body-small);
-  font-weight: var(--mat-sys-medium-font-weight);
-}
+  .toggle-option {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
 
-
-// ===== RESPONSIVE DESIGN =====
-
-@media (max-width: 991.98px) {
-  .navbar {
-    padding: var(--spacing-xs) var(--spacing-sm);
-    gap: var(--spacing-sm);
-  }
-}
-
-@media (max-width: 767.98px) {
-  .right-section {
-    gap: var(--spacing-xs);
-  }
-  .avatar-btn { 
-    width: 32px; 
-    height: 32px; 
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar { 
-    padding: var(--spacing-xs); 
-  }
-  .search { 
-    padding: var(--spacing-xs) var(--spacing-sm); 
+    &.active {
+      background: var(--primary);
+      color: var(--text-primary);
+    }
   }
 }
 
@@ -184,20 +102,20 @@
 }
 
 @media (max-width: 767.98px) {
-  .menu-btn {
-    display: inline-flex;
+  .navbar {
+    padding: 10px 12px;
   }
-}
 
-@media (max-width: 470px) {
-  .custom-lang-toggle {
-    width: 5rem;
-    height: 22px;
-    border-radius: 10px;
-    .toggle-option {
-      font-size: 7px;
-      line-height: 28px;
-      padding: 0 2px;
+  .brand {
+    display: inline-flex;
+
+    span {
+      display: none;
     }
+  }
+
+  .avatar-btn {
+    width: 36px;
+    height: 36px;
   }
 }

@@ -12,11 +12,9 @@
 .sidebar-container {
   width: 17.5rem;
   min-width: 17.5rem;
-  background-color: var(--surface);
-  border-right: 1px solid var(--border);
+  background-color: var(--surface-variant);
   flex-shrink: 0;
   transition: all var(--animation-duration-fast) var(--animation-easing);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   height: 100vh;
   overflow-y: auto;
 }
@@ -72,9 +70,8 @@
 
 // Footer styling - now inside content-container
 app-footer {
+  display: block;
   flex-shrink: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
   margin-top: auto; // Push footer to bottom of content
 }
 

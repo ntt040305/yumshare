@@ -1,47 +1,43 @@
-// ===== ENHANCED FOOTER COMPONENT =====
-@use '../../shared/mixins' as *;
-
+// Quiet footer: a tone step instead of borders or shadows
 .footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border-light);
-  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
-  margin-top: auto;
+  margin-top: var(--section-gap);
+  padding: clamp(40px, 6vw, 72px) var(--page-gutter) 24px;
+  background: var(--surface-variant);
+  color: var(--text-secondary);
 }
 
 .footer-content {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--spacing-xl);
-  max-width: 1200px;
+  grid-template-columns: minmax(220px, 1.2fr) 2fr;
+  gap: clamp(32px, 6vw, 80px);
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
 .footer-brand {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-md);
+  gap: 12px;
 
   .logo {
     width: 40px;
     height: 40px;
-    object-fit: contain;
-    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    object-fit: cover;
   }
 
-  .brand-info {
-    .brand-name {
-      font-size: 20px;
-      font-weight: var(--mat-sys-bold-font-weight);
-      color: var(--primary);
-      margin: 0 0 var(--spacing-xs) 0;
-    }
+  .brand-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
 
-    .brand-tagline {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin: 0;
-      line-height: 1.4;
-    }
+  .brand-tagline {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
 }
 
@@ -53,391 +49,85 @@
 
 .footer-section {
   h4 {
-    font-size: 16px;
-    font-weight: var(--mat-sys-bold-font-weight);
-    color: var(--primary);
-    margin: 0 0 var(--spacing-sm) 0;
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
   }
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-  
+  gap: 10px;
+
   a {
-    text-decoration: none;
+    width: fit-content;
     color: var(--text-secondary);
-    font-size: 14px;
-    transition: color var(--animation-duration-fast) var(--animation-easing);
-    
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.15s ease;
+
     &:hover {
-      color: var(--primary);
+      color: var(--text-primary);
+      text-decoration: underline;
     }
   }
 }
 
-.contact-info {
-  p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin: 0 0 var(--spacing-xs) 0;
-    line-height: 1.4;
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    
-    mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
+.contact-info p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--text-muted);
   }
 }
 
 .social-links {
   display: flex;
-  gap: var(--spacing-sm);
-  
+  gap: 12px;
+
   .social-link {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-md);
-    background: var(--surface-variant);
-    text-decoration: none;
-    transition: all var(--animation-duration-fast) var(--animation-easing);
-    
+
     img {
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      object-fit: cover;
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      opacity: 0.7;
+      transition: opacity 0.15s ease;
     }
-    
-    &:hover {
-      background: var(--primary);
-      transform: translateY(-2px);
-      
-      img {
-        filter: brightness(0) invert(1);
-      }
+
+    &:hover img {
+      opacity: 1;
     }
   }
 }
 
 .footer-bottom {
-  text-align: center;
-  margin-top: var(--spacing-lg);
-  padding-top: var(--spacing-md);
-  border-top: 1px solid var(--border-light);
-  font-size: 12px;
+  max-width: var(--content-max);
+  margin: clamp(32px, 5vw, 56px) auto 0;
+  font-size: 14px;
   color: var(--text-muted);
-}
 
-// Responsive design
-
-// Tablet responsive (769px - 1024px)
-@media (max-width: 1024px) and (min-width: 769px) {
-  .footer {
-    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
-  }
-  
-  .footer-content {
-    grid-template-columns: 1fr 1.5fr;
-    gap: var(--spacing-xl);
-    max-width: 100%;
-    padding: 0;
-  }
-  
-  .footer-sections {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-  }
-  
-  .footer-brand {
-    .logo {
-      width: 44px;
-      height: 44px;
-    }
-    
-    .brand-info {
-      .brand-name {
-        font-size: 22px;
-        margin-bottom: var(--spacing-xs);
-      }
-      
-      .brand-tagline {
-        font-size: 15px;
-      }
-    }
-  }
-  
-  .footer-section {
-    h4 {
-      font-size: 17px;
-      margin-bottom: var(--spacing-sm);
-    }
-  }
-  
-  .footer-links {
-    a {
-      font-size: 14px;
-      padding: var(--spacing-xs) 0;
-    }
-  }
-  
-  .contact-info {
-    p {
-      font-size: 14px;
-      
-      mat-icon {
-        font-size: 18px;
-        width: 18px;
-        height: 18px;
-      }
-    }
-  }
-  
-  .social-links {
-    gap: var(--spacing-sm);
-    
-    .social-link {
-      width: 40px;
-      height: 40px;
-      
-      img {
-        width: 22px;
-        height: 22px;
-      }
-    }
+  p {
+    margin: 0;
   }
 }
 
-// Tablet portrait (601px - 768px)
-@media (max-width: 768px) and (min-width: 601px) {
-  .footer {
-    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
-  }
-  
+@media (max-width: 767.98px) {
   .footer-content {
     grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
-    max-width: 100%;
-    padding: 0;
   }
-  
-  .footer-sections {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-  }
-  
-  .footer-brand {
-    justify-content: center;
-    text-align: center;
-    margin-bottom: var(--spacing-md);
-    
-    .logo {
-      width: 48px;
-      height: 48px;
-    }
-    
-    .brand-info {
-      .brand-name {
-        font-size: 24px;
-        margin-bottom: var(--spacing-xs);
-      }
-      
-      .brand-tagline {
-        font-size: 16px;
-      }
-    }
-  }
-  
-  .footer-section {
-    text-align: center;
-    
-    h4 {
-      font-size: 18px;
-      margin-bottom: var(--spacing-md);
-    }
-  }
-  
-  .footer-links {
-    a {
-      font-size: 15px;
-      padding: var(--spacing-xs) 0;
-    }
-  }
-  
-  .contact-info {
-    p {
-      font-size: 14px;
-      justify-content: center;
-      
-      mat-icon {
-        font-size: 18px;
-        width: 18px;
-        height: 18px;
-      }
-    }
-  }
-  
-  .social-links {
-    justify-content: center;
-    gap: var(--spacing-md);
-    
-    .social-link {
-      width: 44px;
-      height: 44px;
-      
-      img {
-        width: 24px;
-        height: 24px;
-      }
-    }
-  }
-}
 
-// Mobile (600px and below)
-@media (max-width: 600px) {
-  .footer {
-    padding: var(--spacing-lg) var(--spacing-sm) var(--spacing-sm);
-  }
-  
-  .footer-content {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-    padding: 0;
-  }
-  
   .footer-sections {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-  
-  .footer-brand {
-    justify-content: center;
-    text-align: center;
-    margin-bottom: var(--spacing-md);
-    
-    .logo {
-      width: 40px;
-      height: 40px;
-    }
-    
-    .brand-info {
-      .brand-name {
-        font-size: 20px;
-        margin-bottom: var(--spacing-xs);
-      }
-      
-      .brand-tagline {
-        font-size: 14px;
-      }
-    }
-  }
-  
-  .footer-section {
-    text-align: center;
-    
-    h4 {
-      font-size: 16px;
-      margin-bottom: var(--spacing-sm);
-    }
-  }
-  
-  .footer-links {
-    a {
-      font-size: 14px;
-      padding: var(--spacing-xs) 0;
-    }
-  }
-  
-  .contact-info {
-    p {
-      font-size: 13px;
-      justify-content: center;
-      
-      mat-icon {
-        font-size: 16px;
-        width: 16px;
-        height: 16px;
-      }
-    }
-  }
-  
-  .social-links {
-    justify-content: center;
-    gap: var(--spacing-sm);
-    
-    .social-link {
-      width: 40px;
-      height: 40px;
-      
-      img {
-        width: 20px;
-        height: 20px;
-      }
-    }
-  }
-}
-
-@media (max-width: 480px) {
-  .footer {
-    padding: var(--spacing-lg) var(--spacing-sm) var(--spacing-sm);
-  }
-  
-  .footer-brand {
-    .logo {
-      width: 32px;
-      height: 32px;
-    }
-    
-    .brand-info {
-      .brand-name {
-        font-size: 18px;
-      }
-      
-      .brand-tagline {
-        font-size: 13px;
-      }
-    }
-  }
-  
-  .footer-section {
-    h4 {
-      font-size: 15px;
-    }
-  }
-  
-  .footer-links {
-    a {
-      font-size: 13px;
-    }
-  }
-  
-  .contact-info {
-    p {
-      font-size: 13px;
-    }
-  }
-  
-  .social-links {
-    justify-content: center;
-    
-    .social-link {
-      width: 28px;
-      height: 28px;
-      
-      img {
-        width: 14px;
-        height: 14px;
-      }
-    }
+    grid-template-columns: 1fr 1fr;
   }
 }

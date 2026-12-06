@@ -1,87 +1,75 @@
 <div class="content-wrapper">
-  <div class="image-title">
-    <div class="carousel">
-      <button class="carousel-nav prev" (click)="prevImage()">&#10094;</button>
-      <img
-        class="carousel-image"
-        [src]="carouselImages[currentImageIndex]"
-        alt="carousel"
-      />
-      <button class="carousel-nav next" (click)="nextImage()">&#10095;</button>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{{ 'Share your delicious recipes' | translate }}</h1>
+      <p>{{ 'Discover, cook and share recipes from home cooks everywhere.' | translate }}</p>
+      <button class="hero-cta" (click)="explore()">{{ 'Explore recipes' | translate }}</button>
     </div>
-  </div>
+    <img class="hero-image" src="assets/hero.jpg" alt="" width="1000" height="1500" fetchpriority="high" />
+  </section>
 
-  <h3>{{ 'Recipe Categories' | translate }}</h3>
-  <div class="container-image-categories">
-    @for (category of category$ | async; track category.id; let i = $index) {
-      <h2 [class]="'dish-type-' + (i + 1)" (click)="categoryClick(category)">
-        <span>{{ category.name | translate }}</span>
-      </h2>
-    }
-  </div>
+  <section class="categories">
+    <h2 class="section-title">{{ 'Recipe Categories' | translate }}</h2>
+    <div class="category-grid">
+      @for (category of category$ | async; track category.id) {
+        <button
+          class="category-tile"
+          [class.no-image]="!categoryImage(category.name)"
+          [style.background-image]="categoryImage(category.name)"
+          (click)="categoryClick(category)">
+          <span>{{ category.name | translate }}</span>
+        </button>
+      }
+    </div>
+  </section>
 
-  <div class="section-header">
-    <h3>{{ "Today's Dish" | translate }}</h3>
-    <button class="view-all-btn" (click)="nextTodayDish()">
-      <span>{{ 'See All' | translate }}</span>
-      <span class="arrow">&#10095;</span>
-    </button>
-  </div>
-  <div class="container-card">
+  <section class="recipe-section">
+    <div class="section-header">
+      <h2 class="section-title">{{ "Today's Dish" | translate }}</h2>
+      <button class="view-all-btn" (click)="nextTodayDish()">{{ 'See All' | translate }}</button>
+    </div>
     @if (paginatedRecipes) {
       <app-card [cardData]="paginatedRecipes.data"></app-card>
     }
-  </div>
+  </section>
 
-  <div class="section-header">
-    <h3>{{ 'Main courses' | translate }}</h3>
-    <button class="view-all-btn" (click)="viewAllMainCourses()">
-      <span>{{ 'See All' | translate }}</span>
-      <span class="arrow">&#10095;</span>
-    </button>
-  </div>
-  <div class="container-card">
-    @if (mainCourses && mainCourses.length > 0) {
+  @if (mainCourses.length > 0) {
+    <section class="recipe-section">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'Main courses' | translate }}</h2>
+        <button class="view-all-btn" (click)="viewAllMainCourses()">{{ 'See All' | translate }}</button>
+      </div>
       <app-card [cardData]="mainCourses"></app-card>
-    }
-  </div>
+    </section>
+  }
 
-  <div class="section-header">
-    <h3>{{ 'Beverages' | translate }}</h3>
-    <button class="view-all-btn" (click)="viewAllBeverages()">
-      <span>{{ 'See All' | translate }}</span>
-      <span class="arrow">&#10095;</span>
-    </button>
-  </div>
-  <div class="container-card">
-    @if (beverages && beverages.length > 0) {
+  @if (beverages.length > 0) {
+    <section class="recipe-section">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'Beverages' | translate }}</h2>
+        <button class="view-all-btn" (click)="viewAllBeverages()">{{ 'See All' | translate }}</button>
+      </div>
       <app-card [cardData]="beverages"></app-card>
-    }
-  </div>
+    </section>
+  }
 
-  <div class="section-header">
-    <h3>{{ 'Desserts' | translate }}</h3>
-    <button class="view-all-btn" (click)="viewAllDesserts()">
-      <span>{{ 'See All' | translate }}</span>
-      <span class="arrow">&#10095;</span>
-    </button>
-  </div>
-  <div class="container-card">
-    @if (desserts && desserts.length > 0) {
+  @if (desserts.length > 0) {
+    <section class="recipe-section">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'Desserts' | translate }}</h2>
+        <button class="view-all-btn" (click)="viewAllDesserts()">{{ 'See All' | translate }}</button>
+      </div>
       <app-card [cardData]="desserts"></app-card>
-    }
-  </div>
+    </section>
+  }
 
-  <div class="section-header">
-    <h3>{{ 'Snacks' | translate }}</h3>
-    <button class="view-all-btn" (click)="viewAllSnacks()">
-      <span>{{ 'See All' | translate }}</span>
-      <span class="arrow">&#10095;</span>
-    </button>
-  </div>
-  <div class="container-card">
-    @if (snacks && snacks.length > 0) {
+  @if (snacks.length > 0) {
+    <section class="recipe-section">
+      <div class="section-header">
+        <h2 class="section-title">{{ 'Snacks' | translate }}</h2>
+        <button class="view-all-btn" (click)="viewAllSnacks()">{{ 'See All' | translate }}</button>
+      </div>
       <app-card [cardData]="snacks"></app-card>
-    }
-  </div>
+    </section>
+  }
 </div>

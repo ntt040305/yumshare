@@ -1,452 +1,170 @@
-// ===== HOME COMPONENT - USING DESIGN SYSTEM =====
-@use '../../shared/mixins' as *;
-
+// Home: one frame (gutter + max width), generous section gaps, flat colour, no shadows
 .content-wrapper {
-  // padding: 1rem 1rem;
-  box-sizing: border-box;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
 
-  // ===== Image Title Section =====
-  .image-title {
-    width: 100%;
-    height: 220px;
-    position: relative;
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 56px) 0 var(--section-gap);
 
-    .carousel {
-      display: flex;
-      align-items: center;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-
-      .carousel-image {
-        flex: 1 0 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s;
-      }
-
-      .carousel-nav {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(0, 0, 0, 0.4);
-        color: white;
-        border: none;
-        border-radius: var(--radius-round);
-        width: 32px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        z-index: 2;
-        font-size: 20px;
-        padding: 0;
-        line-height: 1;
-
-        &.prev {
-          left: var(--spacing-sm);
-        }
-        &.next {
-          right: var(--spacing-sm);
-        }
-      }
-    }
-  }
-
-  // ===== Categories Section =====
-  .container-image-categories {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: var(--spacing-md);
-    width: 100%;
-    align-items: center;
-    .dish-type-1,
-    .dish-type-2,
-    .dish-type-3,
-    .dish-type-4,
-    .dish-type-5,
-    .dish-type-6,
-    .dish-type-7,
-    .dish-type-8 {
-      background-size: cover;
-      color: white;
-      font-size: var(--mat-sys-title-medium, 1rem);
-      border-radius: var(--radius-md);
-      background-position: center;
-      width: 100%;
-      height: 110px;
-      display: flex;
-      align-items: flex-end;
-      position: relative;
-      overflow: hidden;
-      z-index: 2;
-      transition: transform var(--animation-duration-fast) var(--animation-easing);
-      aspect-ratio: 16 / 9;
-
-      span {
-        padding: var(--spacing-sm);
-        z-index: 1;
-      }
-
-      &:hover {
-        transform: scale(1.04);
-      }
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.25);
-        z-index: 0;
-      }
-    }
-
-    // ===== Category Images =====
-    .dish-type-1 {
-      background-image: url('https://mediaen.vietnamplus.vn/images/cc571c067c64d4f85fb35f04673bf2966f07fd908a368407617c5e829869ab5e80d4dbbd5769a82642c930a0c61f0ef1/nem_8.jpg');
-    }
-    .dish-type-2 {
-      background-image: url('https://cdn2.fptshop.com.vn/unsafe/800x0/beverage_la_gi_01_069a4d406f.png');
-    }
-    .dish-type-3 {
-      background-image: url('https://www.anhngumshoa.com/uploads/images/userfiles/2021/01/05/dessert1.jpg');
-    }
-    .dish-type-4 {
-      background-image: url('https://poliva.vn/wp-content/uploads/2019/09/main-course-la-gi-2.jpeg');
-    }
-    .dish-type-5 {
-      background-image: url('https://vanphongxanh.vn/wp-content/uploads/2022/03/merlin_177434103_0ac7a41a-c836-4035-9612-5de18aae6da5-mobileMasterAt3x.jpg');
-    }
-    .dish-type-6 {
-      background-image: url('https://cdn.yeutre.vn/medias/uploads/209/209521-snack-ngon.jpg');
-    }
-    .dish-type-7 {
-      background-image: url('https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/goodvegetablesoup_73412_16x9.jpg');
-    }
-    .dish-type-8 {
-      background-image: url('https://img.lovepik.com/photo/48024/9638.jpg_wh860.jpg');
-    }
-  }
-
-  // ===== Section Titles =====
-  h3 {
+  h1 {
     margin: 0;
-    margin-top: var(--spacing-lg);
-    color: var(--primary);
-    font-size: var(--mat-sys-body-medium, 1rem);
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
   }
 
-  // ===== Today's Dish Button =====
-  .today-dish-full-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-lg) 0 0 0;
-    padding: 0 var(--spacing-lg);
-    height: 3rem;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: var(--radius-xxl);
-    font-size: 1.1rem;
-    font-weight: var(--mat-sys-medium-font-weight);
-    cursor: pointer;
-    transition: background var(--animation-duration-fast) var(--animation-easing), transform var(--animation-duration-fast) var(--animation-easing);
-    box-shadow: none;
+  p {
+    max-width: 36ch;
+    margin: 24px 0 32px;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+}
 
-    .arrow {
-      font-size: 1.375rem;
-      display: flex;
-      align-items: center;
-    }
+.hero-cta {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #1c1c1a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 
-    &:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px) scale(1.02);
-    }
+  &:hover {
+    background: var(--primary-dark);
   }
 
-  // ===== Section Header =====
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: var(--spacing-lg);
+  &:active {
+    transform: scale(0.98);
+  }
+}
 
-    h3 {
-      color: var(--primary);
-      font-size: var(--mat-sys-body-medium, 1rem);
-      margin: 0;
-    }
+.hero-image {
+  width: 100%;
+  height: clamp(320px, 52vw, 560px);
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+}
 
-    .view-all-btn {
-      background: none;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--spacing-xs);
-      font-size: 1rem;
-      font-weight: var(--mat-sys-medium-font-weight);
-      color: var(--primary-dark);
+.section-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
 
-      .arrow {
-        font-size: 1.1em;
-        line-height: 1;
-        display: flex;
-        align-items: center;     // canh giữa theo chiều dọc
-        position: relative;
-        top: -0.5px;
-      }
+.categories {
+  padding-bottom: var(--section-gap);
 
-      &:hover .arrow {
-        transform: translateX(var(--spacing-xs));
-      }
-    }
+  .section-title {
+    margin-bottom: 24px;
+  }
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.category-tile {
+  display: flex;
+  align-items: flex-end;
+  min-height: 150px;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--primary-lighter);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+
+  // neutral scrim so the label stays readable on any photo
+  &:not(.no-image)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.32);
   }
 
-  // ===== Responsive Design =====
-  // Mobile S (320px)
-  @media screen and (max-width: 320px) {
-    padding: 0.75rem;
-
-    .image-title {
-      height: 150px;
-
-      .carousel-nav {
-        width: 28px;
-        height: 28px;
-        font-size: 16px;
-      }
-    }
-
-    .container-image-categories {
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
-
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 90px;
-        font-size: 0.9rem;
-
-        span {
-          padding: 0.5rem;
-        }
-      }
-    }
-
-    .today-dish-full-btn {
-      height: 2.5rem;
-      font-size: 0.9rem;
-      padding: 0 1rem;
-
-      .arrow {
-        font-size: 1.125rem;
-      }
-    }
-
-    .section-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-
-      .view-all-btn {
-        font-size: 0.9rem;
-
-        .arrow {
-          font-size: 1rem;
-        }
-      }
-    }
+  span {
+    position: relative;
   }
 
-  // Mobile M (375px)
-  @media screen and (min-width: 321px) and (max-width: 375px) {
-    padding: 1rem;
+  &.no-image {
+    color: var(--text-primary);
+  }
 
-    .image-title {
-      height: 180px;
-    }
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
 
-    .container-image-categories {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
+.recipe-section {
+  padding-bottom: var(--section-gap);
+}
 
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 100px;
-      }
-    }
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
 
-    .today-dish-full-btn {
-      height: 2.75rem;
-      font-size: 1rem;
+.view-all-btn {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 8px;
+
+    .hero-image {
+      order: -1;
+      height: 260px;
     }
   }
 
-  // Mobile L (425px)
-  @media screen and (min-width: 376px) and (max-width: 425px) {
-    padding: 1.2rem;
-
-    .image-title {
-      height: 200px;
-    }
-
-    .container-image-categories {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 110px;
-      }
-    }
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
-  // Tablet (767px)
-  @media screen and (min-width: 426px) and (max-width: 767px) {
-    // padding: 1.5rem;
-
-    .image-title {
-      height: 200px;
-    }
-
-    .container-image-categories {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 120px;
-      }
-    }
-
-    .today-dish-full-btn {
-      height: 3rem;
-      font-size: 1.1rem;
-    }
-  }
-
-  // Laptop (1024px)
-  @media screen and (min-width: 768px) and (max-width: 1024px) {
-    // padding: 1.5rem 2rem;
-
-    .image-title {
-      height: 220px;
-    }
-
-    .container-image-categories {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.2rem;
-
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 130px;
-      }
-    }
-  }
-
-  // Laptop L (1440px)
-  @media screen and (min-width: 1025px) and (max-width: 1440px) {
-    // padding: 1.5rem 2.5rem;
-
-    .image-title {
-      height: 240px;
-    }
-
-    .container-image-categories {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.2rem;
-
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 140px;
-      }
-    }
-  }
-
-  // 4K (2560px)
-  @media screen and (min-width: 1441px) {
-    // padding: 1rem 2rem;
-    max-width: 1920px;
-    margin: 0 auto;
-
-    .image-title {
-      height: 300px;
-    }
-
-    .container-image-categories {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0 1.5rem;
-
-      .dish-type-1,
-      .dish-type-2,
-      .dish-type-3,
-      .dish-type-4,
-      .dish-type-5,
-      .dish-type-6,
-      .dish-type-7,
-      .dish-type-8 {
-        height: 160px;
-        font-size: 1.2rem;
-      }
-    }
-
-    .today-dish-full-btn {
-      height: 3.5rem;
-      font-size: 1.2rem;
-      padding: 0 1.5rem;
-
-      .arrow {
-        font-size: 1.5rem;
-      }
-    }
-
-    .section-header {
-      .view-all-btn {
-        font-size: 1.1rem;
-
-        .arrow {
-          font-size: 1.25rem;
-        }
-      }
-    }
+  .category-tile {
+    min-height: 110px;
   }
 }
