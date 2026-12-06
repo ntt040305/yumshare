@@ -24,6 +24,12 @@
     .card-carousel {
       display: contents;
     }
+
+    .dish-card {
+      flex: none;
+      width: 100%;
+      max-width: none;
+    }
   }
 
   .dish-card {

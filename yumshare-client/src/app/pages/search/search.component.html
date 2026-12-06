@@ -50,39 +50,6 @@
           }
         </div>
         
-        <!-- Category Filter -->
-        <div class="category-filter" [class.disabled]="searchType === 'author'">
-          <mat-icon class="filter-icon">restaurant_menu</mat-icon>
-          <div class="custom-dropdown" (click)="toggleDropdown()" [class.open]="isDropdownOpen">
-            <span class="dropdown-text">
-              {{ getSelectedCategoryName() }}
-            </span>
-            <mat-icon class="dropdown-arrow">{{ isDropdownOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
-          </div>
-          
-          <!-- Dropdown Options -->
-          @if (isDropdownOpen) {
-            <div class="dropdown-options" [class.show]="isDropdownOpen">
-              <div 
-                class="dropdown-option" 
-                [class.selected]="selectedCategory === ''"
-                (click)="selectCategory('')"
-              >
-                <mat-icon>apps</mat-icon>
-                <span>{{ 'All Categories' | translate }}</span>
-              </div>
-              @for (category of categories; track category.id) {
-                <div 
-                  class="dropdown-option" 
-                  [class.selected]="selectedCategory === category.id"
-                  (click)="selectCategory(category.id)"
-                >
-                  <span>{{ category.name | translate }}</span>
-                </div>
-              }
-            </div>
-          }
-        </div>
       </div>
 
       <!-- Action Buttons -->
@@ -115,24 +82,19 @@
     <!-- Quick Filters -->
     @if (searchType === 'recipe' && categories.length > 0) {
       <div class="quick-filters">
-      <span class="filter-label">
-        <mat-icon>tune</mat-icon>
-        {{ 'Quick filters:' | translate }}
-      </span>
       <div class="filter-chips">
         <button 
           class="filter-chip"
           [class.active]="selectedCategory === ''"
-          (click)="selectedCategory = ''"
+          (click)="selectCategory('')"
         >
-          <mat-icon>apps</mat-icon>
           {{ 'All' | translate }}
         </button>
         @for (category of categories; track category.id) {
           <button 
             class="filter-chip"
             [class.active]="selectedCategory === category.id"
-            (click)="selectedCategory = category.id"
+            (click)="selectCategory(category.id)"
           >
             {{ category.name | translate }}
           </button>

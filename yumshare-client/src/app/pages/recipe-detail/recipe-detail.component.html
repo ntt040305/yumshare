@@ -30,9 +30,7 @@
             <p class="food-description">{{ recipe.description }}</p>
             <div class="block">
               <span class="custom-chip difficulty-chip" 
-                    [class]="'difficulty-' + (recipe.difficulty?.toLowerCase() || 'unknown')"
-                    [style.background-color]="getDifficultyColor(recipe.difficulty)" 
-                    [style.color]="'white'">
+                    [style.--dot]="getDifficultyColor(recipe.difficulty)">
                {{ getDifficultyText(recipe.difficulty) | translate }}
               </span>
               <span class="custom-chip time-chip">{{ recipe.total_cooking_time | translate }} {{ 'min' | translate }}</span>
@@ -179,14 +177,10 @@
                   </iframe>
                   
                   <!-- Fallback link if iframe doesn't work -->
-                  <div class="video-fallback" style="margin-top: 10px; text-align: center;">
-                    <p style="font-size: 14px; color: #666; margin: 5px 0;">
-                      Video not loading? 
-                      <a [href]="recipe.video_url" target="_blank" style="color: var(--primary); text-decoration: none;">
-                        Watch on YouTube ↗
-                      </a>
-                    </p>
-                  </div>
+                  <p class="video-fallback">
+                    Video not loading?
+                    <a [href]="recipe.video_url" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+                  </p>
                 </div>
               } @else {
                 <video
@@ -231,8 +225,7 @@
           </div>
         }
         <div class="bottom-under">
-          <app-comment style="margin-top: 1rem;"
-                       [recipeId]="recipeId"
+          <app-comment [recipeId]="recipeId"
                        (commentAdded)="onCommentAdded($event)"
                        (commentDeleted)="onCommentDeleted($event)">
           </app-comment>

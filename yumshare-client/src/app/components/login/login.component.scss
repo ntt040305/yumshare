@@ -1,80 +1,47 @@
-// ===== LOGIN COMPONENT - USING DESIGN SYSTEM =====
-@use '../../shared/mixins' as *;
-
+// Login: a single quiet card, one action
 .login-dialog {
   max-width: 380px;
+  padding: 40px 32px 32px;
   text-align: center;
-  
-    .header {
-      position: relative;
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-  
-      .header-img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0.9;
-      }
-  
-      .overlay {
-        position: absolute;
-        inset: 0;
-        background: rgba(141, 198, 63, 0.4); // primary overlay
-      }
-  
-      .title {
-        position: relative;
-        font-size: 26px;
-        font-weight: var(--mat-sys-bold-font-weight);
-        color: white;
-        z-index: 1;
-        text-shadow: 0 2px 6px var(--shadow-strong);
-      }
-    }
-  
-    .content {
-      padding: var(--spacing-lg);
-  
-      h2 {
-        font-size: 18px;
-        margin-bottom: var(--spacing-sm);
-        color: var(--primary);
-      }
-  
-      p {
-        font-size: 14px;
-        color: var(--text-secondary);
-        margin-bottom: var(--spacing-lg);
-      }
-  
-      .google-btn {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--spacing-sm);
-        font-weight: var(--mat-sys-medium-font-weight);
-        border-radius: var(--radius-md);
-  
-        img {
-          width: 20px;
-          height: 20px;
-          background: white;
-          border-radius: var(--radius-round);
-          padding: var(--spacing-xs);
-        }
-      }
-    }
-  }
-  
 
-  ::ng-deep .mdc-button__label{
+  .logo {
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+  }
+
+  h2 {
+    margin: 20px 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 0 0 28px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .google-btn {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-variant);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--primary-lighter);
+    }
   }
+}
