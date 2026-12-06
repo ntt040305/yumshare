@@ -1,0 +1,140 @@
+// Shared by the notification and message dialogs: a quiet list, unread shown by a tone step
+@mixin notification-panel {
+  display: block;
+
+  .notification-container,
+  .message-container {
+    padding: 8px 4px 16px;
+    color: var(--text-primary);
+  }
+
+  .notification-header,
+  .message-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .loading-container,
+  .error-container,
+  .empty-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 40px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-variant);
+    text-align: center;
+    color: var(--text-secondary);
+
+    p {
+      margin: 0;
+    }
+
+    small {
+      color: var(--text-muted);
+    }
+
+    mat-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 36px;
+      color: var(--text-muted);
+    }
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+
+    mat-icon {
+      display: none;
+    }
+  }
+
+  .notifications-list,
+  .messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .notification-item,
+  .message-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--surface-variant);
+    }
+
+    &.unread {
+      background: var(--primary-lightest);
+
+      .notification-text {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .notification-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-lighter);
+
+    mat-icon {
+      width: 22px;
+      height: 22px;
+      font-size: 22px;
+    }
+  }
+
+  .notification-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .notification-text {
+    margin: 0 0 4px;
+    line-height: 1.45;
+    color: var(--text-primary);
+  }
+
+  .notification-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .notification-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+  }
+}

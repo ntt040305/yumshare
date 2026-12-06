@@ -459,3 +459,69 @@
     }
   }
 }
+
+
+// ===== Minimalist overrides =====
+.chat-header {
+  border: 0;
+  background: var(--background);
+  box-shadow: none;
+}
+
+.chat-user-avatar,
+.bubble-avatar {
+  border: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.message-item {
+  .message-text {
+    border: 0;
+    box-shadow: none;
+  }
+
+  &.sent .message-text {
+    border-radius: 20px 20px 4px 20px;
+    background: var(--primary);
+    color: var(--text-primary);
+  }
+
+  &.received .message-text {
+    border-radius: 20px 20px 20px 4px;
+    background: var(--surface-variant);
+    color: var(--text-primary);
+  }
+}
+
+.message-input-container {
+  border: 0;
+  background: var(--background);
+  box-shadow: none;
+}
+
+.message-input {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--surface-variant);
+  box-shadow: none;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+}
+
+.send-btn {
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--text-primary);
+  box-shadow: none;
+
+  &:disabled {
+    background: var(--surface-variant);
+    color: var(--text-light);
+  }
+}

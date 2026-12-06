@@ -397,3 +397,66 @@
 .search-results::-webkit-scrollbar-thumb:hover {
   background: rgba(141, 198, 63, 0.5);
 }
+
+
+// ===== Minimalist overrides =====
+.user-list-container {
+  background: transparent;
+}
+
+.user-list-header {
+  border: 0;
+  background: transparent;
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+}
+
+.search-input {
+  height: 44px;
+  padding: 0 18px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: none;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+}
+
+.chat-item,
+.user-item {
+  margin: 2px 8px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--primary-lightest);
+  }
+
+  &.active {
+    background: var(--primary-lighter);
+  }
+}
+
+.chat-avatar,
+.user-avatar {
+  border: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.unread-count {
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--text-primary);
+  font-weight: 700;
+}

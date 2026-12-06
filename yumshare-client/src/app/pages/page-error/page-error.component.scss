@@ -1,238 +1,90 @@
-// ===== ERROR PAGE - USING DESIGN SYSTEM =====
-@use '../../shared/mixins' as *;
+// Error page: a large code, a plain sentence, two actions
+:host {
+  display: block;
+}
 
 .error-container {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: var(--spacing-md);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  background: linear-gradient(135deg, var(--background) 0%, var(--surface) 100%);
-  overflow: hidden;
-  
-  @media (max-width: 479px) {
-    padding: var(--spacing-sm);
-  }
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: var(--section-gap) var(--page-gutter);
 }
 
 .error-content {
-  text-align: center;
-  max-width: 600px;
-  padding: var(--spacing-xxl);
-  background: var(--surface);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-strong);
-  position: relative;
-  z-index: 2;
-  
-  @media (max-width: 479px) {
-    padding: var(--spacing-lg);
-    margin: var(--spacing-md);
-  }
+  max-width: 560px;
+  text-align: left;
 }
 
 .error-icon {
-  margin-bottom: var(--spacing-lg);
-  
-  .material-icons {
-    font-size: 4rem;
-    color: var(--primary);
-    opacity: 0.8;
-    
-    @media (max-width: 479px) {
-      font-size: 3rem;
-    }
-  }
+  display: none;
 }
 
 .error-code {
-  font-size: 6rem;
-  font-weight: var(--mat-sys-bold-font-weight);
-  color: var(--primary);
-  line-height: 1;
-  margin-bottom: var(--spacing-md);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  
-  @media (max-width: 479px) {
-    font-size: 4rem;
-  }
+  font-size: clamp(5rem, 16vw, 10rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--primary-dark);
 }
 
 .error-title {
-  font: var(--mat-sys-headline-large);
+  margin: 16px 0 12px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
-  margin-bottom: var(--spacing-md);
-  font-weight: var(--mat-sys-bold-font-weight);
-  
-  @media (max-width: 479px) {
-    font: var(--mat-sys-headline-medium);
-  }
 }
 
 .error-message {
-  font: var(--mat-sys-body-large);
-  color: var(--text-secondary);
+  margin: 0 0 32px;
+  font-size: 1.1rem;
   line-height: 1.6;
-  margin-bottom: var(--spacing-xl);
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-  
-  @media (max-width: 479px) {
-    font: var(--mat-sys-body-medium);
-  }
+  color: var(--text-secondary);
 }
 
 .error-actions {
   display: flex;
-  gap: var(--spacing-md);
-  justify-content: center;
-  margin-bottom: var(--spacing-xl);
   flex-wrap: wrap;
-  
-  @media (max-width: 479px) {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  button {
-    @include button-base;
-    min-width: 160px;
-    padding: var(--spacing-md) var(--spacing-lg);
-    font-size: 1rem;
-    font-weight: var(--mat-sys-medium-font-weight);
-    
-    @media (max-width: 479px) {
-      width: 100%;
-      max-width: 280px;
-    }
-    
-    .material-icons {
-      margin-right: var(--spacing-sm);
-      font-size: 1.2rem;
-    }
-  }
-  
-  .home-btn {
-    @include button-primary;
-  }
-  
+  gap: 12px;
+
+  .home-btn,
   .back-btn {
-    @include button-outline;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .home-btn {
+    background: var(--primary);
+    color: var(--text-primary);
+  }
+
+  .back-btn {
+    background: var(--surface-variant);
+    color: var(--text-secondary);
+  }
+
+  .material-icons {
+    font-size: 20px;
   }
 }
 
 .error-help {
+  margin-top: 32px;
+
   .help-text {
-    font: var(--mat-sys-body-small);
-    color: var(--text-secondary);
     margin: 0;
-    
-    .help-link {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: var(--mat-sys-medium-font-weight);
-      transition: color var(--animation-duration-fast) var(--animation-easing);
-      
-      &:hover {
-        color: var(--primary-dark);
-        text-decoration: underline;
-      }
-    }
+    color: var(--text-muted);
   }
-}
 
-// Decorative Elements
-.error-decoration {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 1;
-  
-  .decoration-circle {
-    position: absolute;
-    border-radius: 50%;
-    background: linear-gradient(45deg, var(--primary-light), var(--primary));
-    opacity: 0.1;
-    animation: float 6s ease-in-out infinite;
-    
-    &.circle-1 {
-      width: 200px;
-      height: 200px;
-      top: 10%;
-      left: 10%;
-      animation-delay: 0s;
-    }
-    
-    &.circle-2 {
-      width: 150px;
-      height: 150px;
-      top: 60%;
-      right: 15%;
-      animation-delay: 2s;
-    }
-    
-    &.circle-3 {
-      width: 100px;
-      height: 100px;
-      bottom: 20%;
-      left: 20%;
-      animation-delay: 4s;
-    }
-  }
-}
-
-// Animations
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-20px) rotate(180deg);
-  }
-}
-
-// Responsive adjustments
-@media (max-width: 479px) {
-  .error-container {
-    padding: var(--spacing-sm);
-  }
-  
-  .error-decoration {
-    .decoration-circle {
-      &.circle-1 {
-        width: 120px;
-        height: 120px;
-      }
-      
-      &.circle-2 {
-        width: 80px;
-        height: 80px;
-      }
-      
-      &.circle-3 {
-        width: 60px;
-        height: 60px;
-      }
-    }
-  }
-}
-
-// Dark mode support
-@media (prefers-color-scheme: dark) {
-  .error-container {
-    background: linear-gradient(135deg, var(--background) 0%, var(--surface) 100%);
-  }
-  
-  .error-content {
-    background: var(--surface);
-    border: 1px solid var(--border);
+  .help-link {
+    color: var(--text-primary);
+    font-weight: 600;
   }
 }

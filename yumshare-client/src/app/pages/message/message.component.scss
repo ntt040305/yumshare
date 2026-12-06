@@ -161,3 +161,20 @@
     height: 100vh; /* Full viewport height */
   }
 }
+
+
+// ===== Minimalist overrides: tone steps instead of borders and shadows =====
+.chat-container .user {
+  background: var(--surface-variant);
+  border: 0;
+  box-shadow: none;
+}
+
+.empty-chat {
+  background: var(--background);
+
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
