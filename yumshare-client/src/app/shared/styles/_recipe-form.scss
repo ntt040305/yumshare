@@ -154,7 +154,7 @@
   .form-textarea {
     width: 100%;
     padding: 12px 16px;
-    border: 2px solid transparent;
+    border: 2px solid var(--field-border);
     border-radius: var(--radius-md);
     background: var(--surface);
     color: var(--text-primary);

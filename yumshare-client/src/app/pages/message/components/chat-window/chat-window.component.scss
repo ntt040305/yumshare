@@ -501,7 +501,7 @@
 }
 
 .message-input {
-  border: 2px solid transparent;
+  border: 2px solid var(--field-border);
   border-radius: 999px;
   background: var(--surface-variant);
   box-shadow: none;

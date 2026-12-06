@@ -419,7 +419,7 @@
 .search-input {
   height: 44px;
   padding: 0 18px;
-  border: 2px solid transparent;
+  border: 2px solid var(--field-border);
   border-radius: 999px;
   background: var(--surface);
   box-shadow: none;

@@ -84,18 +84,19 @@ Z-Index Scale:
   --text-primary: #1c1c1a;      // Main text
   --text-secondary: #555;       // Secondary text
   --text-muted: #666;           // Muted text
-  --text-light: #999;           // Light text
+  --text-light: #767676;        // Light text
   --text-disabled: #ccc;        // Disabled text
 
   // ===== SURFACE COLORS =====
-  --background: #fcf9f6;        // Page background
+  --background: #f6f2eb;        // Page background (a touch deeper so white cards stand out)
   --surface: #ffffff;           // Card/surface background
-  --surface-variant: #f8faf5;   // Alternative surface
+  --surface-variant: #ebf0e1;   // Alternative surface (tinted panels, pills)
   --surface-hover: #f5f5f5;     // Hover state
   --surface-active: #eeeeee;    // Active state
 
   // ===== BORDER COLORS =====
-  --border: #e0e0e0;            // Default border
+  --border: #d5dbcb;            // Default border
+  --field-border: #bcc7ad;      // Form field outline
   --border-light: #f0f0f0;      // Light border
   --border-dark: #bdbdbd;       // Dark border
 
@@ -210,6 +211,7 @@ Z-Index Scale:
 
   // ===== BORDER COLORS =====
   --border: #454840;            // Default border
+  --field-border: #6b6e63;      // Form field outline
   --border-light: #5a5a58;       // Light border
   --border-dark: #909189;        // Dark border
 
