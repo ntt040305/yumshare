@@ -65,10 +65,20 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.store.dispatch(categoryActions.loadActiveCategories());
     this.store.dispatch(recipeActions.loadPaginatedRecipes({ page: 1, size: 10 }));
-    this.store.dispatch(recipeActions.getRecipesByCategoryMainCourses({ categoryId: '49a60260-4891-4e2a-8d89-4ae373a4f985' }));
-    this.store.dispatch(recipeActions.getRecipesByCategoryBeverages({ categoryId: 'ede393b2-64f8-4e69-a90e-86fb926a0262' }));
-    this.store.dispatch(recipeActions.getRecipesByCategoryDesserts({ categoryId: '6208d5b9-308f-4e12-bd33-f4c0c43b8279' }));
-    this.store.dispatch(recipeActions.getRecipesByCategorySnacks({ categoryId: '6d5ba137-7e96-4ae0-8873-259ea3afe284' }));
+  }
+
+  private sectionsLoaded = false;
+
+  // Category ids differ per database, so resolve them by name once categories arrive
+  private loadSections(categories: Category[]) {
+    if (this.sectionsLoaded || !categories?.length) return;
+    this.sectionsLoaded = true;
+    const idOf = (re: RegExp) => categories.find(c => re.test(c.name))?.id;
+    const main = idOf(/main/i), bev = idOf(/bever|drink/i), des = idOf(/dessert/i), snk = idOf(/snack/i);
+    if (main) this.store.dispatch(recipeActions.getRecipesByCategoryMainCourses({ categoryId: main }));
+    if (bev) this.store.dispatch(recipeActions.getRecipesByCategoryBeverages({ categoryId: bev }));
+    if (des) this.store.dispatch(recipeActions.getRecipesByCategoryDesserts({ categoryId: des }));
+    if (snk) this.store.dispatch(recipeActions.getRecipesByCategorySnacks({ categoryId: snk }));
   }
 
   carouselImages: string[] = [
@@ -88,9 +98,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }, 3000);
 
     this.subscriptions.push(
-      this.category$.subscribe(categories => {
-        // Categories loaded successfully
-      })
+      this.category$.subscribe(categories => this.loadSections(categories))
     );
 
    this.subscriptions.push(
