@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "recipe-cook-af395",
+    "site": "yumshare-db4f9",
     "public": "dist/yumshare/browser",
     "ignore": [
       "firebase.json",

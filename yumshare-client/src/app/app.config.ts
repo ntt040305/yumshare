@@ -102,12 +102,12 @@ export const appConfig: ApplicationConfig = {
     }),
     provideFirebaseApp(() =>
       initializeApp({
-        projectId: 'recipe-cook-af395',
-        appId: '1:313640689578:web:59afeb0d276035f05195d3',
-        storageBucket: 'recipe-cook-af395.firebasestorage.app',
-        apiKey: 'AIzaSyAKrQhd9JSMPBmUU281pf4juQGJJMJj0BU',
-        authDomain: 'recipe-cook-af395.firebaseapp.com',
-        messagingSenderId: '313640689578',
+        projectId: 'yumshare-db4f9',
+        appId: '1:422517016654:web:32eb608d741229b1f51b1f',
+        storageBucket: 'yumshare-db4f9.firebasestorage.app',
+        apiKey: 'AIzaSyBQ3h-oB8OR9T5pj9LEIkMtcycP24C5zpI',
+        authDomain: 'yumshare-db4f9.firebaseapp.com',
+        messagingSenderId: '422517016654',
       })
     ),
     provideAuth(() => getAuth()),
