@@ -60,7 +60,7 @@
           id="search-button" 
           type="submit"
           class="search-btn"
-          [disabled]="!keyword.trim()"
+          [disabled]="!keyword.trim() && !selectedCategory"
         >
           <mat-icon>search</mat-icon>
           <span>{{ 'Search' | translate }}</span>
@@ -86,7 +86,7 @@
         <button 
           class="filter-chip"
           [class.active]="selectedCategory === ''"
-          (click)="selectCategory('')"
+          (click)="selectCategory(''); onSearch()"
         >
           {{ 'All' | translate }}
         </button>
@@ -94,12 +94,31 @@
           <button 
             class="filter-chip"
             [class.active]="selectedCategory === category.id"
-            (click)="selectCategory(category.id)"
+            (click)="selectCategory(category.id); onSearch()"
           >
             {{ category.name | translate }}
           </button>
         }
       </div>
+      </div>
+    }
+
+    @if (searchType === 'recipe') {
+      <div class="filter-row">
+        <div class="filter-chips">
+          <span class="filter-label">{{ 'Difficulty' | translate }}</span>
+          @for (level of ['', 'Easy', 'Medium', 'Hard']; track level) {
+            <button class="filter-chip" [class.active]="difficulty === level" (click)="setDifficulty(level)">
+              {{ (level || 'All') | translate }}
+            </button>
+          }
+        </div>
+        <select class="sort-select" [ngModel]="sort" (ngModelChange)="onSortChange($event)" aria-label="Sort">
+          <option value="newest">{{ 'Newest' | translate }}</option>
+          <option value="oldest">{{ 'Oldest' | translate }}</option>
+          <option value="quick">{{ 'Quickest' | translate }}</option>
+          <option value="title">{{ 'Title A-Z' | translate }}</option>
+        </select>
       </div>
     }
   </div>

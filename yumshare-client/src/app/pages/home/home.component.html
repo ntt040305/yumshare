@@ -3,38 +3,70 @@
     <div class="hero-text">
       <h1>{{ 'Share your delicious recipes' | translate }}</h1>
       <p>{{ 'Discover, cook and share recipes from home cooks everywhere.' | translate }}</p>
-      <button class="hero-cta" (click)="explore()">{{ 'Explore recipes' | translate }}</button>
+      <form class="hero-search" (submit)="$event.preventDefault(); onHeroSearch()">
+        <mat-icon>search</mat-icon>
+        <input
+          type="text"
+          name="q"
+          autocomplete="off"
+          [value]="heroQuery"
+          (input)="heroQuery = $any($event.target).value"
+          [placeholder]="'Search recipes by name, ingredients...' | translate" />
+        <button type="submit">{{ 'Search' | translate }}</button>
+      </form>
     </div>
     <img class="hero-image" src="assets/hero.jpg" alt="" width="1000" height="1500" fetchpriority="high" />
   </section>
 
-  <section class="categories">
-    <h2 class="section-title">{{ 'Recipe Categories' | translate }}</h2>
-    <div class="category-grid">
+  <section appReveal class="categories">
+    <div class="category-row">
       @for (category of category$ | async; track category.id) {
-        <button
-          class="category-tile"
-          [class.no-image]="!categoryImage(category.name)"
-          [style.background-image]="categoryImage(category.name)"
-          (click)="categoryClick(category)">
-          <span>{{ category.name | translate }}</span>
+        <button class="category-chip" (click)="categoryClick(category)">
+          <span class="chip-photo"
+                [class.no-image]="!categoryImage(category.name)"
+                [style.background-image]="categoryImage(category.name)"></span>
+          <span class="chip-label">{{ category.name | translate }}</span>
         </button>
       }
     </div>
   </section>
 
-  <section class="recipe-section">
+  <section appReveal class="featured">
     <div class="section-header">
       <h2 class="section-title">{{ "Today's Dish" | translate }}</h2>
       <button class="view-all-btn" (click)="nextTodayDish()">{{ 'See All' | translate }}</button>
     </div>
-    @if (paginatedRecipes) {
-      <app-card [cardData]="paginatedRecipes.data"></app-card>
+
+    @if (featuredLead; as lead) {
+      <div class="featured-grid">
+        <article class="lead-card" (click)="openRecipe(lead.id)" tabindex="0" (keydown.enter)="openRecipe(lead.id)">
+          @if (lead.image_url) {
+            <img [src]="lead.image_url" [alt]="lead.title" />
+          } @else {
+            <div class="lead-placeholder"><img src="assets/logo.png" alt="" /></div>
+          }
+          <div class="lead-body">
+            <h3>{{ lead.title }}</h3>
+            <p>{{ lead.description }}</p>
+            <span class="lead-meta">{{ lead.total_cooking_time }} {{ 'min' | translate }}</span>
+          </div>
+        </article>
+        <div class="featured-rest">
+          <app-card [cardData]="featuredRest" layout="grid"></app-card>
+        </div>
+      </div>
+    } @else {
+      <div class="featured-empty">
+        <img src="assets/logo.png" alt="" width="56" height="56" />
+        <h3>{{ 'No recipes found' | translate }}</h3>
+        <p>{{ "You haven't created any recipes yet. Start sharing your culinary creations!" | translate }}</p>
+        <button class="hero-cta" (click)="router.navigate(['/add-recipe'])">{{ 'Create Your First Recipe' | translate }}</button>
+      </div>
     }
   </section>
 
   @if (mainCourses.length > 0) {
-    <section class="recipe-section">
+    <section appReveal class="recipe-section">
       <div class="section-header">
         <h2 class="section-title">{{ 'Main courses' | translate }}</h2>
         <button class="view-all-btn" (click)="viewAllMainCourses()">{{ 'See All' | translate }}</button>
@@ -44,7 +76,7 @@
   }
 
   @if (beverages.length > 0) {
-    <section class="recipe-section">
+    <section appReveal class="recipe-section">
       <div class="section-header">
         <h2 class="section-title">{{ 'Beverages' | translate }}</h2>
         <button class="view-all-btn" (click)="viewAllBeverages()">{{ 'See All' | translate }}</button>
@@ -54,7 +86,7 @@
   }
 
   @if (desserts.length > 0) {
-    <section class="recipe-section">
+    <section appReveal class="recipe-section">
       <div class="section-header">
         <h2 class="section-title">{{ 'Desserts' | translate }}</h2>
         <button class="view-all-btn" (click)="viewAllDesserts()">{{ 'See All' | translate }}</button>
@@ -64,7 +96,7 @@
   }
 
   @if (snacks.length > 0) {
-    <section class="recipe-section">
+    <section appReveal class="recipe-section">
       <div class="section-header">
         <h2 class="section-title">{{ 'Snacks' | translate }}</h2>
         <button class="view-all-btn" (click)="viewAllSnacks()">{{ 'See All' | translate }}</button>

@@ -5,7 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, Subject, combineLatest, debounceTime, distinctUntilChanged, takeUntil, startWith, map, Subscription } from 'rxjs';
 import { Recipe } from '../../models/recipe.model';
 import { Category } from '../../models/category.model';
@@ -36,6 +36,8 @@ import { CardComponent } from '../../components/card/card.component';
 export class SearchComponent implements OnInit, OnDestroy {
   keyword: string = '';
   selectedCategory: string = '';
+  difficulty: string = '';
+  sort: 'newest' | 'oldest' | 'quick' | 'title' = 'newest';
   searchType: 'recipe' | 'author' = 'recipe';
   categories: Category[] = [];
   isDropdownOpen: boolean = false;
@@ -71,6 +73,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store,
     private router: Router,
+    private route: ActivatedRoute,
     private recipeService: RecipeService,
     private translate: TranslateService
   ) {
@@ -123,13 +126,22 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    // Load all recipes initially with pagination
-    this.store.dispatch(RecipeActions.loadPaginatedRecipes({
-      page: 1,
-      size: this.pageSize,
-      orderBy: 'created_at',
-      order: 'DESC'
-    }));
+    // Deep links from the home page: /search?q=...&category=<id>
+    const params = this.route.snapshot.queryParamMap;
+    this.keyword = params.get('q') ?? '';
+    this.selectedCategory = params.get('category') ?? '';
+
+    if (this.keyword || this.selectedCategory) {
+      this.performSearch();
+    } else {
+      // Load all recipes initially with pagination
+      this.store.dispatch(RecipeActions.loadPaginatedRecipes({
+        page: 1,
+        size: this.pageSize,
+        orderBy: 'created_at',
+        order: 'DESC'
+      }));
+    }
 
     // Load categories from RecipeService
     this.subscriptions.push(
@@ -265,6 +277,23 @@ export class SearchComponent implements OnInit, OnDestroy {
         : this.translate.instant('Search recipes by name, ingredients...');
   }
 
+  private readonly sortModes: Record<string, { orderBy: string; order: 'ASC' | 'DESC' }> = {
+    newest: { orderBy: 'created_at', order: 'DESC' },
+    oldest: { orderBy: 'created_at', order: 'ASC' },
+    quick: { orderBy: 'total_cooking_time', order: 'ASC' },
+    title: { orderBy: 'title', order: 'ASC' },
+  };
+
+  setDifficulty(level: string) {
+    this.difficulty = level;
+    this.onSearch();
+  }
+
+  onSortChange(value: string) {
+    this.sort = value as typeof this.sort;
+    this.onSearch();
+  }
+
   private performSearch(resetPage: boolean = true) {
     // Reset to first page when performing new search (not when paginating)
     if (resetPage) {
@@ -291,10 +320,10 @@ export class SearchComponent implements OnInit, OnDestroy {
         query: query,
         category: category,
         author: author,
+        difficulty: this.searchType === 'recipe' ? this.difficulty : '',
         page: this.currentPage,
         size: this.pageSize,
-        orderBy: 'created_at',
-        order: 'DESC'
+        ...this.sortModes[this.sort]
       })
     );
   }
@@ -303,6 +332,8 @@ export class SearchComponent implements OnInit, OnDestroy {
     // Reset form fields
     this.keyword = '';
     this.selectedCategory = '';
+    this.difficulty = '';
+    this.sort = 'newest';
     this.searchType = 'recipe';
     
     // Reset pagination

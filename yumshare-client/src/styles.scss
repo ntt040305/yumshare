@@ -1523,3 +1523,16 @@ body {
   outline: 2px solid var(--primary-dark);
   outline-offset: 2px;
 }
+
+
+// ===== Scroll reveal (see RevealDirective) =====
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}

@@ -2,10 +2,29 @@
   <div class="card-carousel">
     @for (item of cardData; track item.id) {
       <mat-card class="dish-card" appearance="outlined">
-        <div appLazyImage 
-             [appLazyImage]="item.image_url"
-             [appLazyImageOptions]="{ quality: 0.8, maxWidth: 400, maxHeight: 300, generateThumbnail: true, thumbnailSize: 150 }"
-             class="dish-image-container" (click)="navigationToDetail(item.id)">
+        <div class="dish-media">
+          <div appLazyImage 
+               [appLazyImage]="item.image_url"
+               [appLazyImageOptions]="{ quality: 0.8, maxWidth: 400, maxHeight: 300, generateThumbnail: true, thumbnailSize: 150 }"
+               class="dish-image-container" (click)="navigationToDetail(item.id)">
+          </div>
+          <span class="time-pill">
+            <mat-icon>schedule</mat-icon>
+            {{ item.total_cooking_time }} {{ 'min' | translate }}
+          </span>
+          <div class="media-actions">
+            @if (toggleLoading$ | async; as toggleLoading) {
+              @if (favoriteStatus$ | async; as favoriteStatus) {
+                <mat-icon 
+                  (click)="getToggleError(item.id) ? clearToggleError(item.id) : toggleFavorite(item)" 
+                  [style.color]="favoriteStatus[item.id] ? 'var(--primary)' : '#666'"
+                  [style.cursor]="toggleLoading[item.id] ? 'wait' : 'pointer'"
+                  [title]="getFavoriteTooltip(item.id)">
+                  {{ toggleLoading[item.id] ? 'hourglass_empty' : (favoriteStatus[item.id] ? 'favorite' : 'favorite_border') }}
+                </mat-icon>
+              }
+            }
+          </div>
         </div>
         <mat-card-content (click)="navigationToDetail(item.id)">
           <h2 class="dish-title">{{ item.title }}</h2>
@@ -20,10 +39,6 @@
         <div class="dish-info-row" (click)="navigationToDetail(item.id)">
           <span class="difficulty-label" [ngClass]="getDifficultyClass(item.difficulty)">
 {{ getDifficultyLabel(item.difficulty) | translate }}          </span>
-          <span class="cooktime-label">
-            <mat-icon style="font-size:18px;vertical-align:middle;">schedule</mat-icon>
-            {{ item.total_cooking_time }} {{ 'minutes' | translate }}
-          </span>
           <span class="like-count-label">
             <mat-icon style="font-size:18px;vertical-align:middle;">thumb_up</mat-icon>
             {{ getLikeCount(item.id) }}
@@ -39,17 +54,6 @@
             <span class="username">{{ item.user?.username }}</span>
           </div>
           <div class="actions">
-            @if (toggleLoading$ | async; as toggleLoading) {
-              @if (favoriteStatus$ | async; as favoriteStatus) {
-                <mat-icon 
-                  (click)="getToggleError(item.id) ? clearToggleError(item.id) : toggleFavorite(item)" 
-                  [style.color]="favoriteStatus[item.id] ? 'var(--primary)' : '#666'"
-                  [style.cursor]="toggleLoading[item.id] ? 'wait' : 'pointer'"
-                  [title]="getFavoriteTooltip(item.id)">
-                  {{ toggleLoading[item.id] ? 'hourglass_empty' : (favoriteStatus[item.id] ? 'favorite' : 'favorite_border') }}
-                </mat-icon>
-              }
-            }
             <mat-icon (click)="shareRecipe(item)" style="cursor:pointer" title="Share recipe">share</mat-icon>
           </div>
         </mat-card-actions>

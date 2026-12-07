@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ShareModule } from '../../shared/share.module';
+import { RevealDirective } from '../../directives/reveal/reveal.directive';
 import {CardComponent} from '../../components/card/card.component';
 import {Router} from '@angular/router';
 import {select, Store} from '@ngrx/store';
@@ -25,7 +26,8 @@ import { TranslatePipe } from '@ngx-translate/core';
     MatProgressSpinnerModule,
     ShareModule,
     CardComponent,
-    TranslatePipe
+    TranslatePipe,
+    RevealDirective
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -50,7 +52,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   subscriptions: Subscription[] = [];
 
   constructor(
-    private router: Router,
+    public router: Router,
     private store: Store<{ recipe: RecipeState, category: CategoryState }>,
     private translate: TranslateService // Để dùng switchLang nếu muốn
   ) {
@@ -68,6 +70,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   private sectionsLoaded = false;
+  private sectionIds: Record<string, string | undefined> = {};
+  heroQuery = '';
 
   // Category ids differ per database, so resolve them by name once categories arrive
   private loadSections(categories: Category[]) {
@@ -75,6 +79,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.sectionsLoaded = true;
     const idOf = (re: RegExp) => categories.find(c => re.test(c.name))?.id;
     const main = idOf(/main/i), bev = idOf(/bever|drink/i), des = idOf(/dessert/i), snk = idOf(/snack/i);
+    this.sectionIds = { main, bev, des, snk };
     if (main) this.store.dispatch(recipeActions.getRecipesByCategoryMainCourses({ categoryId: main }));
     if (bev) this.store.dispatch(recipeActions.getRecipesByCategoryBeverages({ categoryId: bev }));
     if (des) this.store.dispatch(recipeActions.getRecipesByCategoryDesserts({ categoryId: des }));
@@ -89,6 +94,9 @@ export class HomeComponent implements OnInit, OnDestroy {
    this.subscriptions.push(
     this.paginatedRecipes$.subscribe(paginatedRecipes => {
       this.paginatedRecipes = paginatedRecipes;
+      const list = Array.isArray(paginatedRecipes?.data) ? paginatedRecipes.data : [];
+      this.featuredLead = list[0] ?? null;
+      this.featuredRest = list.slice(1, 5);
       if (this.paginatedRecipes && !Array.isArray(this.paginatedRecipes.data)) {
         this.paginatedRecipes.data = [];
       }
@@ -159,12 +167,29 @@ export class HomeComponent implements OnInit, OnDestroy {
   );
   }
 
+  // plain fields, updated only when new data arrives (a getter would hand the card a new array every cycle)
+  featuredLead: Recipe | null = null;
+  featuredRest: Recipe[] = [];
+
+  openRecipe(id: string) {
+    this.router.navigate(['/recipe-detail', id]).then();
+  }
+
   ngOnDestroy() {
     this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
   explore() {
     this.router.navigate(['/search']).then();
+  }
+
+  onHeroSearch() {
+    const q = this.heroQuery.trim();
+    this.router.navigate(['/search'], { queryParams: q ? { q } : {} }).then();
+  }
+
+  private openCategory(categoryId?: string) {
+    this.router.navigate(['/search'], { queryParams: categoryId ? { category: categoryId } : {} }).then();
   }
 
   // Local photos per category name; categories without one render as a flat tile
@@ -189,23 +214,23 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   viewAllMainCourses() {
-    this.router.navigate(['/search']).then();
+    this.openCategory(this.sectionIds['main']);
   }
 
   viewAllBeverages() {
-    this.router.navigate(['/search']).then();
+    this.openCategory(this.sectionIds['bev']);
   }
 
   viewAllDesserts() {
-    this.router.navigate(['/search']).then();
+    this.openCategory(this.sectionIds['des']);
   }
 
   viewAllSnacks() {
-    this.router.navigate(['/search']).then();
+    this.openCategory(this.sectionIds['snk']);
   }
 
   categoryClick(category: Category) {
-    this.router.navigate(['/search']).then();
+    this.openCategory(category.id);
   }
 
   // Hàm chuyển đổi ngôn ngữ runtime (nếu cần)

@@ -19,6 +19,7 @@ import { Recipe } from '../../models/recipe.model';
 import { User } from '../../models/user.model';
 import { Comment } from '../../models/comment.model';
 import { SafePipe } from '../../pipes/safe.pipe';
+import { HistoryService } from '../../services/history/history.service';
 
 // NGRX imports
 import * as RecipeActions from '../../ngrx/recipe/recipe.actions';
@@ -98,7 +99,8 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private snackBar: MatSnackBar,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private history: HistoryService
   ) {
     // Initialize observables
     this.recipe$ = this.store.select(selectRecipeById);
@@ -160,6 +162,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     // Subscribe to current user changes and reload likes when user changes
     const userChangeSub = this.currentUser$.subscribe(user => {
       if (user?.uid && this.recipeId) {
+        this.history.recordView(user.uid, this.recipeId);
         // User changed, reloading likes
         // Small delay to ensure previous requests complete
         setTimeout(() => {
@@ -184,6 +187,19 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
       }
     });
     this.subscriptions.push(commentErrorSub);
+  }
+
+  // Ingredient checklist: ticks live only on this page, they help while cooking
+  checkedIngredients = new Set<number>();
+
+  toggleIngredient(index: number): void {
+    this.checkedIngredients.has(index) ? this.checkedIngredients.delete(index) : this.checkedIngredients.add(index);
+  }
+
+  copyLink(): void {
+    navigator.clipboard?.writeText(window.location.href).then(() => {
+      this.snackBar.open(this.translate.instant('Link copied'), this.translate.instant('Close'), { duration: 2000 });
+    });
   }
 
   ngOnDestroy(): void {

@@ -40,6 +40,13 @@ export const routes: Routes = [
       )
   },
   {
+    path: 'history',
+    loadComponent: () =>
+      import('./pages/history/history.component').then(
+        (m) => m.HistoryComponent
+      )
+  },
+  {
     path: 'recipe-detail/:id',
     loadComponent: () =>
       import('./pages/recipe-detail/recipe-detail.component').then(

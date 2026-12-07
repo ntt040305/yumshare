@@ -29,13 +29,29 @@
           <div class="righttt">
             <p class="food-description">{{ recipe.description }}</p>
             <div class="block">
-              <span class="custom-chip difficulty-chip" 
-                    [style.--dot]="getDifficultyColor(recipe.difficulty)">
-               {{ getDifficultyText(recipe.difficulty) | translate }}
-              </span>
-              <span class="custom-chip time-chip">{{ recipe.total_cooking_time | translate }} {{ 'min' | translate }}</span>
-              <span class="custom-chip country-chip">{{ recipe.country | translate }}</span>
+              <div class="fact">
+                <span class="fact-label">{{ 'Time' | translate }}</span>
+                <span class="fact-value">{{ recipe.total_cooking_time }} {{ 'min' | translate }}</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">{{ 'Servings' | translate }}</span>
+                <span class="fact-value">{{ recipe.servings }}</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">{{ 'Difficulty' | translate }}</span>
+                <span class="fact-value difficulty-chip" [style.--dot]="getDifficultyColor(recipe.difficulty)">{{ getDifficultyText(recipe.difficulty) | translate }}</span>
+              </div>
+              @if (recipe.country) {
+                <div class="fact">
+                  <span class="fact-label">{{ 'Cuisine' | translate }}</span>
+                  <span class="fact-value">{{ recipe.country | translate }}</span>
+                </div>
+              }
             </div>
+            <button class="share-btn" type="button" (click)="copyLink()">
+              <mat-icon>link</mat-icon>
+              {{ 'Copy link' | translate }}
+            </button>
           </div>
         </div>
       </div>
@@ -52,7 +68,8 @@
               <div class="virtual-scroll-container">
                 <cdk-virtual-scroll-viewport [itemSize]="ingredientItemSize" class="ingredient-viewport">
                   @for (ingredient of recipe.ingredients; track trackByIngredient($index, ingredient); let i = $index) {
-                    <div class="row">
+                    <div class="row" [class.done]="checkedIngredients.has(i)" (click)="toggleIngredient(i)">
+                      <span class="tick"></span>
                       <p>{{ ingredient }}</p>
                     </div>
                   }
@@ -62,7 +79,8 @@
               <!-- Regular scroll for small ingredient lists -->
               <div class="regular-ingredient-list">
                 @for (ingredient of recipe.ingredients; track trackByIngredient($index, ingredient); let i = $index) {
-                  <div class="row">
+                  <div class="row" [class.done]="checkedIngredients.has(i)" (click)="toggleIngredient(i)">
+                    <span class="tick"></span>
                     <p>{{ ingredient }}</p>
                   </div>
                 }
