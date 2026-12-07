@@ -19,6 +19,9 @@ import { ChatsModule } from './chats/chats.module';
 import { AuthModule } from './auth/auth.module';
 import { CommonModule } from './common/common.module';
 import { MiddlewareAuthMiddleware } from './auth/auth.middleware';
+import { RatingsController } from './ratings/ratings.controller';
+import { BookmarksController } from './bookmarks/bookmarks.controller';
+import { HistoryController } from './history/history.controller';
 import { CompressionMiddleware } from './common/middleware/compression.middleware';
 
 @Module({
@@ -69,6 +72,11 @@ export class AppModule {
     consumer
       .apply(MiddlewareAuthMiddleware)
       .forRoutes(
+        BookmarksController,
+        HistoryController,
+        { path: 'ratings', method: RequestMethod.POST },
+        { path: 'ratings/:id', method: RequestMethod.PUT },
+        { path: 'ratings/:id', method: RequestMethod.DELETE },
         // { path: 'recipes', method: RequestMethod.POST },
         // { path: 'recipes/:id', method: RequestMethod.GET },  // Không cần auth middleware
         { path: 'recipes/:id/check-edit-permission', method: RequestMethod.GET },  // Cần auth middleware

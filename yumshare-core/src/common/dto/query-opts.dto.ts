@@ -15,8 +15,10 @@ export class QueryOptsDto {
   @Max(100)
   size?: number = 10;
 
+  // orderBy is put into SQL, so only known column names are accepted
   @IsOptional()
   @IsString()
+  @IsIn(['created_at', 'updated_at', 'title', 'name', 'sort_order', 'total_cooking_time', 'servings'])
   orderBy?: string;
 
   @IsOptional()

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Rating } from './entities/rating.entity/rating.entity';
@@ -18,7 +18,8 @@ export class RatingsService {
     private readonly recipeRepository: Repository<Recipe>,
   ) {}
 
-  async create(createRatingDto: CreateRatingDto) {
+  async create(createRatingDto: CreateRatingDto, uid: string) {
+    if (createRatingDto.user_id !== uid) throw new ForbiddenException('You can only rate as yourself');
     const user = await this.userRepository.findOne({ where: { id: createRatingDto.user_id } });
     const recipe = await this.recipeRepository.findOne({ where: { id: createRatingDto.recipe_id } });
     if (!user || !recipe) throw new NotFoundException('User or Recipe not found');
@@ -91,16 +92,20 @@ export class RatingsService {
     });
   }
 
-  async update(id: string, updateRatingDto: UpdateRatingDto) {
-    const rating = await this.ratingRepository.findOne({ where: { id } });
+  async update(id: string, updateRatingDto: UpdateRatingDto, uid: string) {
+    const rating = await this.ratingRepository.findOne({ where: { id }, relations: ['user'] });
     if (!rating) return null;
-    Object.assign(rating, updateRatingDto);
+    if (rating.user?.id !== uid) throw new ForbiddenException('Not your rating');
+    // only the score and comment can change, never who or what was rated
+    if (updateRatingDto.rating !== undefined) rating.rating = updateRatingDto.rating;
+    if (updateRatingDto.comment !== undefined) rating.comment = updateRatingDto.comment;
     return this.ratingRepository.save(rating);
   }
 
-  async remove(id: string) {
-    const rating = await this.ratingRepository.findOne({ where: { id } });
+  async remove(id: string, uid: string) {
+    const rating = await this.ratingRepository.findOne({ where: { id }, relations: ['user'] });
     if (!rating) return null;
+    if (rating.user?.id !== uid) throw new ForbiddenException('Not your rating');
     await this.ratingRepository.remove(rating);
     return { deleted: true };
   }

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { History } from './entities/history.entity';
@@ -18,10 +18,11 @@ export class HistoryService {
     private readonly recipeRepository: Repository<Recipe>,
   ) {}
 
-  async create(createDto: CreateHistoryDto) {
+  async create(createDto: CreateHistoryDto, uid: string) {
+    if (createDto.user_id !== uid) throw new ForbiddenException('You can only act as yourself');
     const user = await this.userRepository.findOne({ where: { id: createDto.user_id } });
     const recipe = await this.recipeRepository.findOne({ where: { id: createDto.recipe_id } });
-    if (!user || !recipe) throw new Error('User or Recipe not found');
+    if (!user || !recipe) throw new NotFoundException('User or Recipe not found');
     const history = this.historyRepository.create({ user, recipe });
     return this.historyRepository.save(history);
   }
@@ -51,8 +52,8 @@ export class HistoryService {
     });
   }
 
-  findOne(id: string) {
-    return this.historyRepository.findOne({ 
+  async findOne(id: string, uid: string) {
+    const row = await this.historyRepository.findOne({ 
       where: { id }, 
       relations: ['user', 'recipe'],
       select: {
@@ -69,16 +70,19 @@ export class HistoryService {
         }
       }
     });
+    if (row && row.user?.id !== uid) throw new ForbiddenException('Not yours');
+    return row;
   }
 
-  async update(id: string, updateDto: UpdateHistoryDto) {
+  async update(id: string, updateDto: UpdateHistoryDto, uid: string) {
     // Không có trường nào để update, chỉ trả về bản ghi hiện tại
-    return this.findOne(id);
+    return this.findOne(id, uid);
   }
 
-  async remove(id: string) {
-    const history = await this.historyRepository.findOne({ where: { id } });
+  async remove(id: string, uid: string) {
+    const history = await this.historyRepository.findOne({ where: { id }, relations: ['user'] });
     if (!history) return null;
+    if (history.user?.id !== uid) throw new ForbiddenException('Not yours');
     await this.historyRepository.remove(history);
     return { deleted: true };
   }

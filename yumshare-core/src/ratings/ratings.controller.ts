@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Param, Delete, Body, Put, Query, UseGuards } from '@nestjs/common';
+import { Controller, Post, Get, Param, Delete, Body, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { RateLimit, RateLimits } from '../common/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { RatingsService } from './ratings.service';
@@ -12,8 +12,8 @@ export class RatingsController {
 
   @Post()
   @RateLimit(RateLimits.STRICT)
-  create(@Body() createRatingDto: CreateRatingDto) {
-    return this.ratingsService.create(createRatingDto);
+  create(@Body() createRatingDto: CreateRatingDto, @Req() req: any) {
+    return this.ratingsService.create(createRatingDto, req.user.uid);
   }
 
   @Get()
@@ -28,12 +28,12 @@ export class RatingsController {
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() updateRatingDto: UpdateRatingDto) {
-    return this.ratingsService.update(id, updateRatingDto);
+  update(@Param('id') id: string, @Body() updateRatingDto: UpdateRatingDto, @Req() req: any) {
+    return this.ratingsService.update(id, updateRatingDto, req.user.uid);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.ratingsService.remove(id);
+  remove(@Param('id') id: string, @Req() req: any) {
+    return this.ratingsService.remove(id, req.user.uid);
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Bookmark } from './entities/bookmark.entity/bookmark.entity';
@@ -18,7 +18,8 @@ export class BookmarksService {
     private readonly recipeRepository: Repository<Recipe>,
   ) {}
 
-  async create(createBookmarkDto: CreateBookmarkDto) {
+  async create(createBookmarkDto: CreateBookmarkDto, uid: string) {
+    if (createBookmarkDto.user_id !== uid) throw new ForbiddenException('You can only act as yourself');
     const user = await this.userRepository.findOne({ where: { id: createBookmarkDto.user_id } });
     const recipe = await this.recipeRepository.findOne({ where: { id: createBookmarkDto.recipe_id } });
     if (!user || !recipe) throw new NotFoundException('User or Recipe not found');
@@ -55,8 +56,8 @@ export class BookmarksService {
     });
   }
 
-  findOne(id: string) {
-    return this.bookmarkRepository.findOne({ 
+  async findOne(id: string, uid: string) {
+    const row = await this.bookmarkRepository.findOne({ 
       where: { id }, 
       relations: ['user', 'recipe'],
       select: {
@@ -74,16 +75,19 @@ export class BookmarksService {
         }
       }
     });
+    if (row && row.user?.id !== uid) throw new ForbiddenException('Not yours');
+    return row;
   }
 
-  async update(id: string, updateBookmarkDto: UpdateBookmarkDto) {
+  async update(id: string, updateBookmarkDto: UpdateBookmarkDto, uid: string) {
     // Usually nothing to update for a bookmark, but method is here for completeness
-    return this.findOne(id);
+    return this.findOne(id, uid);
   }
 
-  async remove(id: string) {
-    const bookmark = await this.bookmarkRepository.findOne({ where: { id } });
+  async remove(id: string, uid: string) {
+    const bookmark = await this.bookmarkRepository.findOne({ where: { id }, relations: ['user'] });
     if (!bookmark) return null;
+    if (bookmark.user?.id !== uid) throw new ForbiddenException('Not yours');
     await this.bookmarkRepository.remove(bookmark);
     return { deleted: true };
   }
