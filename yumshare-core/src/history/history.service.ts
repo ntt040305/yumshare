@@ -26,11 +26,17 @@ export class HistoryService {
     return this.historyRepository.save(history);
   }
 
-  findAll() {
+  findAll(filter: { userId?: string; recipeId?: string } = {}) {
     return this.historyRepository.find({ 
+      where: {
+        ...(filter.userId ? { user: { id: filter.userId } } : {}),
+        ...(filter.recipeId ? { recipe: { id: filter.recipeId } } : {}),
+      },
+      order: { viewed_at: 'DESC' },
       relations: ['user', 'recipe'],
       select: {
         id: true,
+        viewed_at: true,
         user: {
           id: true,
           username: true,

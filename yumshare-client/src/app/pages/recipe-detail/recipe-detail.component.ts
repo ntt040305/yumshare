@@ -20,6 +20,9 @@ import { User } from '../../models/user.model';
 import { Comment } from '../../models/comment.model';
 import { SafePipe } from '../../pipes/safe.pipe';
 import { HistoryService } from '../../services/history/history.service';
+import { EngagementService } from '../../services/engagement/engagement.service';
+import { MatDialog } from '@angular/material/dialog';
+import { LoginComponent } from '../../components/login/login.component';
 
 // NGRX imports
 import * as RecipeActions from '../../ngrx/recipe/recipe.actions';
@@ -100,7 +103,9 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     private router: Router,
     private snackBar: MatSnackBar,
     private translate: TranslateService,
-    private history: HistoryService
+    private history: HistoryService,
+    private engagement: EngagementService,
+    private dialog: MatDialog
   ) {
     // Initialize observables
     this.recipe$ = this.store.select(selectRecipeById);
@@ -161,8 +166,10 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     
     // Subscribe to current user changes and reload likes when user changes
     const userChangeSub = this.currentUser$.subscribe(user => {
+      this.uid = user?.uid;
       if (user?.uid && this.recipeId) {
         this.history.recordView(user.uid, this.recipeId);
+        this.loadEngagement();
         // User changed, reloading likes
         // Small delay to ensure previous requests complete
         setTimeout(() => {
@@ -189,6 +196,78 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
     this.subscriptions.push(commentErrorSub);
   }
 
+  // Ratings and saved state
+  ratingAvg = 0;
+  ratingCount = 0;
+  myRating = 0;
+  hoverRating = 0;
+  ratingBusy = false;
+  bookmarkId: string | null = null;
+  bookmarkBusy = false;
+  private uid?: string;
+
+  get roundedAvg(): number {
+    return Math.round(this.ratingAvg);
+  }
+
+  private loadEngagement(): void {
+    if (!this.recipeId) return;
+    this.engagement.getRatingSummary(this.recipeId, this.uid).subscribe({
+      next: r => {
+        this.ratingAvg = r.average;
+        this.ratingCount = r.count;
+        this.myRating = r.mine;
+      },
+      error: () => {},
+    });
+    if (this.uid) {
+      this.engagement.getBookmarkId(this.uid, this.recipeId).subscribe({
+        next: id => (this.bookmarkId = id),
+        error: () => {},
+      });
+    } else {
+      this.bookmarkId = null;
+    }
+  }
+
+  private requireLogin(): boolean {
+    if (this.uid) return true;
+    this.dialog.open(LoginComponent, { panelClass: 'custom-dialog', autoFocus: false });
+    return false;
+  }
+
+  rate(value: number): void {
+    if (!this.requireLogin() || this.ratingBusy) return;
+    this.ratingBusy = true;
+    this.engagement.rate(this.uid!, this.recipeId, value).subscribe({
+      next: () => {
+        this.ratingBusy = false;
+        this.loadEngagement();
+      },
+      error: () => {
+        this.ratingBusy = false;
+        this.snackBar.open(this.translate.instant('Something went wrong'), this.translate.instant('Close'), { duration: 2500 });
+      },
+    });
+  }
+
+  toggleBookmark(): void {
+    if (!this.requireLogin() || this.bookmarkBusy) return;
+    this.bookmarkBusy = true;
+    const done = () => (this.bookmarkBusy = false);
+    if (this.bookmarkId) {
+      this.engagement.removeBookmark(this.bookmarkId).subscribe({
+        next: () => { this.bookmarkId = null; done(); },
+        error: done,
+      });
+    } else {
+      this.engagement.addBookmark(this.uid!, this.recipeId).subscribe({
+        next: b => { this.bookmarkId = b.id; done(); },
+        error: done,
+      });
+    }
+  }
+
   // Ingredient checklist: ticks live only on this page, they help while cooking
   checkedIngredients = new Set<number>();
 
@@ -212,6 +291,7 @@ export class RecipeDetailComponent implements OnInit, OnDestroy {
 
   private loadRecipeData(): void {
     this.store.dispatch(RecipeActions.loadRecipeById({ id: this.recipeId }));
+    this.loadEngagement();
   }
 
   private loadComments(): void {

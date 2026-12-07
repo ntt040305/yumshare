@@ -195,7 +195,7 @@ export class RecipesService {
 
     // Rating filter (if ratings table exists)
     if (rating) {
-      qb = qb.andWhere('EXISTS (SELECT 1 FROM ratings r WHERE r.recipe_id = recipe.id AND r.rating >= :rating)', { rating });
+      qb = qb.andWhere('(SELECT AVG(r.rating) FROM ratings r WHERE r."recipeId" = recipe.id) >= :rating', { rating });
     }
 
     const [recipes, total] = await qb
@@ -260,7 +260,7 @@ export class RecipesService {
 
     // Rating filter (if ratings table exists)
     if (rating) {
-      qb = qb.andWhere('EXISTS (SELECT 1 FROM ratings r WHERE r.recipe_id = recipe.id AND r.rating >= :rating)', { rating });
+      qb = qb.andWhere('(SELECT AVG(r.rating) FROM ratings r WHERE r."recipeId" = recipe.id) >= :rating', { rating });
     }
 
     const [recipes, total] = await qb

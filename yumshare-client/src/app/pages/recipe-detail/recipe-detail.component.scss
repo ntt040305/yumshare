@@ -105,8 +105,67 @@
     }
   }
 
-  .share-btn {
+  .rating-row {
     grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .stars {
+    display: inline-flex;
+  }
+
+  .star {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &.on {
+      color: var(--primary-dark);
+    }
+
+    &.mine {
+      color: var(--primary-dark);
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--primary-lightest);
+    }
+
+    mat-icon {
+      width: 26px;
+      height: 26px;
+      font-size: 26px;
+    }
+  }
+
+  .rating-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+
+    b {
+      color: var(--text-primary);
+    }
+  }
+
+  .actions-row {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .share-btn {
     justify-self: start;
     display: inline-flex;
     align-items: center;
@@ -124,6 +183,11 @@
 
     &:hover {
       background: var(--surface-variant);
+    }
+
+    &.saved {
+      border-color: var(--primary-dark);
+      background: var(--primary-lighter);
     }
 
     mat-icon {
@@ -381,7 +445,8 @@
     grid-template-columns: 1fr;
   }
 
-  .top .share-btn {
+  .top .rating-row,
+  .top .actions-row {
     grid-column: 1;
   }
 

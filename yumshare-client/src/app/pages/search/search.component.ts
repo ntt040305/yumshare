@@ -37,6 +37,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   keyword: string = '';
   selectedCategory: string = '';
   difficulty: string = '';
+  minRating = 0;
   sort: 'newest' | 'oldest' | 'quick' | 'title' = 'newest';
   searchType: 'recipe' | 'author' = 'recipe';
   categories: Category[] = [];
@@ -284,6 +285,11 @@ export class SearchComponent implements OnInit, OnDestroy {
     title: { orderBy: 'title', order: 'ASC' },
   };
 
+  setMinRating(value: number) {
+    this.minRating = value;
+    this.onSearch();
+  }
+
   setDifficulty(level: string) {
     this.difficulty = level;
     this.onSearch();
@@ -321,6 +327,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         category: category,
         author: author,
         difficulty: this.searchType === 'recipe' ? this.difficulty : '',
+        rating: this.searchType === 'recipe' && this.minRating ? this.minRating : undefined,
         page: this.currentPage,
         size: this.pageSize,
         ...this.sortModes[this.sort]
@@ -333,6 +340,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.keyword = '';
     this.selectedCategory = '';
     this.difficulty = '';
+    this.minRating = 0;
     this.sort = 'newest';
     this.searchType = 'recipe';
     

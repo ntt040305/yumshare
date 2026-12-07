@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Param, Delete, Body, Put, UseGuards } from '@nestjs/common';
+import { Controller, Post, Get, Param, Delete, Body, Put, Query, UseGuards } from '@nestjs/common';
 import { RateLimit, RateLimits } from '../common/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { RatingsService } from './ratings.service';
@@ -18,8 +18,8 @@ export class RatingsController {
 
   @Get()
   @RateLimit(RateLimits.STANDARD)
-  findAll() {
-    return this.ratingsService.findAll();
+  findAll(@Query('user_id') userId?: string, @Query('recipe_id') recipeId?: string) {
+    return this.ratingsService.findAll({ userId, recipeId });
   }
 
   @Get(':id')

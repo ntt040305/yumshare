@@ -1,4 +1,10 @@
+import { IsString, IsUUID } from 'class-validator';
+
 export class CreateBookmarkDto {
-    user_id: string;
-    recipe_id: string;
-  }
+  // users.id is a Firebase uid, not a UUID
+  @IsString()
+  user_id: string;
+
+  @IsUUID()
+  recipe_id: string;
+}

@@ -1,7 +1,8 @@
 import { IsString, IsNumber, IsOptional, Min, Max, IsUUID } from 'class-validator';
 
 export class CreateRatingDto {
-  @IsUUID()
+  // users.id is a Firebase uid, not a UUID
+  @IsString()
   user_id: string;
 
   @IsUUID()

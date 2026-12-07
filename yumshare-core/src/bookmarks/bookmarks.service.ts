@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Bookmark } from './entities/bookmark.entity/bookmark.entity';
@@ -21,13 +21,22 @@ export class BookmarksService {
   async create(createBookmarkDto: CreateBookmarkDto) {
     const user = await this.userRepository.findOne({ where: { id: createBookmarkDto.user_id } });
     const recipe = await this.recipeRepository.findOne({ where: { id: createBookmarkDto.recipe_id } });
-    if (!user || !recipe) throw new Error('User or Recipe not found');
+    if (!user || !recipe) throw new NotFoundException('User or Recipe not found');
+
+    // saving twice returns the existing bookmark instead of piling up duplicates
+    const existing = await this.bookmarkRepository.findOne({ where: { user: { id: user.id }, recipe: { id: recipe.id } } });
+    if (existing) return existing;
+
     const bookmark = this.bookmarkRepository.create({ user, recipe });
     return this.bookmarkRepository.save(bookmark);
   }
 
-  findAll() {
+  findAll(filter: { userId?: string; recipeId?: string } = {}) {
     return this.bookmarkRepository.find({ 
+      where: {
+        ...(filter.userId ? { user: { id: filter.userId } } : {}),
+        ...(filter.recipeId ? { recipe: { id: filter.recipeId } } : {}),
+      },
       relations: ['user', 'recipe'],
       select: {
         id: true,

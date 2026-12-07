@@ -48,10 +48,38 @@
                 </div>
               }
             </div>
-            <button class="share-btn" type="button" (click)="copyLink()">
-              <mat-icon>link</mat-icon>
-              {{ 'Copy link' | translate }}
-            </button>
+            <div class="rating-row">
+              <div class="stars" role="group" aria-label="Rating" (mouseleave)="hoverRating = 0">
+                @for (n of [1, 2, 3, 4, 5]; track n) {
+                  <button type="button" class="star"
+                          [class.on]="n <= (hoverRating || myRating || roundedAvg)"
+                          [class.mine]="myRating > 0 && n <= (hoverRating || myRating)"
+                          [disabled]="ratingBusy"
+                          (mouseenter)="hoverRating = n"
+                          (click)="rate(n)"
+                          [attr.aria-label]="n + ' / 5'">
+                    <mat-icon>{{ n <= (hoverRating || myRating || roundedAvg) ? 'star' : 'star_border' }}</mat-icon>
+                  </button>
+                }
+              </div>
+              <span class="rating-text">
+                @if (ratingCount > 0) {
+                  <b>{{ ratingAvg | number: '1.1-1' }}</b> ({{ ratingCount }})
+                } @else {
+                  {{ 'Be the first to rate' | translate }}
+                }
+              </span>
+            </div>
+            <div class="actions-row">
+              <button class="share-btn" type="button" (click)="toggleBookmark()" [class.saved]="bookmarkId" [disabled]="bookmarkBusy">
+                <mat-icon>{{ bookmarkId ? 'bookmark' : 'bookmark_border' }}</mat-icon>
+                {{ (bookmarkId ? 'Saved' : 'Save') | translate }}
+              </button>
+              <button class="share-btn" type="button" (click)="copyLink()">
+                <mat-icon>link</mat-icon>
+                {{ 'Copy link' | translate }}
+              </button>
+            </div>
           </div>
         </div>
       </div>

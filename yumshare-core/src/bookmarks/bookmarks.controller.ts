@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Param, Delete, Body, UseGuards } from '@nestjs/common';
+import { Controller, Post, Get, Param, Delete, Body, Query, UseGuards } from '@nestjs/common';
 import { RateLimit, RateLimits } from '../common/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { BookmarksService } from './bookmarks.service';
@@ -17,8 +17,8 @@ export class BookmarksController {
 
   @Get()
   @RateLimit(RateLimits.STANDARD)
-  findAll() {
-    return this.bookmarksService.findAll();
+  findAll(@Query('user_id') userId?: string, @Query('recipe_id') recipeId?: string) {
+    return this.bookmarksService.findAll({ userId, recipeId });
   }
 
   @Get(':id')

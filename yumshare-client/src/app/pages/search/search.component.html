@@ -113,6 +113,14 @@
             </button>
           }
         </div>
+        <div class="filter-chips">
+          <span class="filter-label">{{ 'Rating' | translate }}</span>
+          @for (min of [0, 3, 4]; track min) {
+            <button class="filter-chip" [class.active]="minRating === min" (click)="setMinRating(min)">
+              {{ min === 0 ? ('All' | translate) : (min + '★+') }}
+            </button>
+          }
+        </div>
         <select class="sort-select" [ngModel]="sort" (ngModelChange)="onSortChange($event)" aria-label="Sort">
           <option value="newest">{{ 'Newest' | translate }}</option>
           <option value="oldest">{{ 'Oldest' | translate }}</option>
