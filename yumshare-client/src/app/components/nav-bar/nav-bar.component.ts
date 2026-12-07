@@ -172,6 +172,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
       this.store.dispatch(AuthActions.clearAuthState());
       this.store.dispatch(FollowActions.clearFollowState());
     }
+  this.router.navigate(['/home']);
   }
 
 

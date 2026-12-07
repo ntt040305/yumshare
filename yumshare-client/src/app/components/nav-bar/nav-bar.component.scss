@@ -1,39 +1,27 @@
-// Minimal bar: flat, one tone, no border or shadow
+// Site header: brand, main links, actions. Flat, one tone, a single bottom edge only when scrolled content passes under it.
+:host {
+  display: block;
+}
+
 .navbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  width: 100%;
-  padding: 14px var(--page-gutter, 24px);
+  gap: 24px;
+  height: var(--header-h);
+  padding: 0 var(--page-gutter);
   background: var(--background);
 }
 
-.left-section,
-.right-section {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-}
-
-.right-section {
-  gap: 4px;
-}
-
-.center-section {
-  flex: 1 1 auto;
-}
-
 .brand {
-  display: none; // the sidebar logo covers desktop
-
+  display: inline-flex;
   align-items: center;
   gap: 10px;
+  flex: 0 0 auto;
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 
   img {
     border-radius: var(--radius-md);
@@ -47,13 +35,75 @@
   }
 }
 
-.right-section button[mat-icon-button] {
+.main-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+
+  a {
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: var(--surface-variant);
+      color: var(--text-primary);
+    }
+
+    &.active {
+      background: var(--primary-lighter);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 4px;
+
+  button[mat-icon-button] {
+    color: var(--text-primary);
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--surface-variant);
+    }
+  }
+}
+
+.add-btn,
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-right: 4px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
   color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
   transition: background-color 0.15s ease;
 
-  &:hover,
-  &:focus-visible {
-    background: var(--primary-lighter);
+  &:hover {
+    background: var(--primary-dark);
+  }
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
   }
 }
 
@@ -62,20 +112,24 @@
   height: 40px;
   padding: 0;
   overflow: hidden;
-  border-radius: var(--radius-round);
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-variant);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 
 .avatar {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-round);
 }
 
 .custom-lang-toggle {
   display: flex;
   align-items: center;
-  margin-left: var(--spacing-sm);
+  margin-left: 8px;
   padding: 3px;
   background: var(--surface-variant);
   border-radius: 999px;
@@ -97,25 +151,39 @@
   }
 }
 
-.menu-btn {
-  display: none;
+@media (max-width: 991.98px) {
+  .main-links {
+    display: none;
+  }
+
+  .navbar {
+    justify-content: space-between;
+  }
+
+  .add-btn span {
+    display: none;
+  }
+
+  .add-btn {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 599.98px) {
   .navbar {
-    padding: 10px 12px;
+    gap: 8px;
+    padding: 0 12px;
   }
 
-  .brand {
-    display: inline-flex;
-
-    span {
-      display: none;
-    }
+  .brand span {
+    display: none;
   }
 
-  .avatar-btn {
-    width: 36px;
-    height: 36px;
+  // the bottom tab bar covers these on phones
+  .add-btn,
+  .search-icon-btn {
+    display: none;
   }
 }

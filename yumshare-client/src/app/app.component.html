@@ -1,47 +1,25 @@
 <div class="app-container">
-  <!-- Offline indicator - Temporarily disabled -->
-  <!-- <app-offline-indicator></app-offline-indicator> -->
+  <header class="navbar-container">
+    <app-nav-bar></app-nav-bar>
+  </header>
 
-  <!-- PWA install prompt - Temporarily disabled -->
-  <!-- <app-pwa-install></app-pwa-install> -->
+  <main class="content-container">
+    @if (routeLoadingService.isLoading()) {
+      <app-loading
+        [message]="'Loading page' | translate"
+        [showProgress]="true"
+        [progressValue]="routeLoadingService.loadingProgress()">
+      </app-loading>
+    }
 
-  <!-- Sidebar -->
-  <div class="sidebar-container" [class.sidebar-closed]="isClosed">
-    <app-side-bar></app-side-bar>
-  </div>
+    <router-outlet></router-outlet>
 
-  <!-- Backdrop cho mobile -->
-  @if (isMobile && !isClosed) {
-    <div
-      class="backdrop"
-      (click)="closeSidebarOnBackdrop()">
-    </div>
+    @if (!isMessagePage()) {
+      <app-footer></app-footer>
+    }
+  </main>
+
+  @if (!isMessagePage()) {
+    <app-bottom-nav></app-bottom-nav>
   }
-
-  <!-- Main content -->
-  <div class="main-content">
-    <!-- Top nav -->
-    <div class="navbar-container">
-      <app-nav-bar (toggleSidebar)="toggleSidebar()"></app-nav-bar>
-    </div>
-
-    <!-- Router content -->
-    <div class="content-container">
-      <!-- Route loading indicator -->
-      @if (routeLoadingService.isLoading()) {
-        <app-loading
-          [message]="'Loading page' | translate"
-          [showProgress]="true"
-          [progressValue]="routeLoadingService.loadingProgress()">
-        </app-loading>
-      }
-
-      <router-outlet></router-outlet>
-
-      <!-- Footer - Hidden on message page -->
-      @if (!isMessagePage()) {
-        <app-footer></app-footer>
-      }
-    </div>
-  </div>
 </div>

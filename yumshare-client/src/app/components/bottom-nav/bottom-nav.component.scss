@@ -1,0 +1,80 @@
+// Fixed bottom tab bar for phones; hidden from tablet up
+:host {
+  display: none;
+}
+
+.tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-fixed);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  height: var(--tabbar-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+
+  a,
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+
+    &.active {
+      color: var(--text-primary);
+      font-weight: 700;
+
+      mat-icon {
+        background: var(--primary-lighter);
+      }
+    }
+  }
+
+  mat-icon {
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 22px;
+    line-height: 28px;
+    text-align: center;
+    transition: background-color 0.15s ease;
+  }
+
+  .add {
+    justify-self: center;
+    width: 52px;
+    height: 52px;
+    margin-top: -18px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--text-primary);
+    justify-content: center;
+
+    mat-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 28px;
+      line-height: 28px;
+      background: none;
+    }
+  }
+}
+
+@media (max-width: 599.98px) {
+  :host {
+    display: block;
+  }
+}

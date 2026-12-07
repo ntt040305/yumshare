@@ -1,0 +1,21 @@
+<nav class="tabbar" aria-label="Primary">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon>home</mat-icon>
+    <span>{{ 'Home' | translate }}</span>
+  </a>
+  <a routerLink="/search" routerLinkActive="active">
+    <mat-icon>search</mat-icon>
+    <span>{{ 'Search' | translate }}</span>
+  </a>
+  <button type="button" class="add" (click)="go('/add-recipe')" aria-label="Add Recipe">
+    <mat-icon>add</mat-icon>
+  </button>
+  <button type="button" (click)="go('/my-favourite-recipe')" [class.active]="router.url.startsWith('/my-favourite-recipe')">
+    <mat-icon>favorite_border</mat-icon>
+    <span>{{ 'Favorites' | translate }}</span>
+  </button>
+  <button type="button" (click)="go('/profile')" [class.active]="router.url.startsWith('/profile')">
+    <mat-icon>person</mat-icon>
+    <span>{{ 'Profile' | translate }}</span>
+  </button>
+</nav>

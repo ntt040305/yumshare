@@ -1,6 +1,6 @@
 import { Component, HostBinding, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SideBarComponent } from './components/side-bar/side-bar.component';
+import { BottomNavComponent } from './components/bottom-nav/bottom-nav.component';
 import { NavBarComponent } from './components/nav-bar/nav-bar.component';
 import { LoadingComponent } from './components/loading/loading.component';
 // import { PwaInstallComponent } from './components/pwa-install/pwa-install.component';
@@ -27,7 +27,7 @@ import { TranslateService, TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, SideBarComponent, NavBarComponent, LoadingComponent, CommonModule, MatIconModule, FooterComponent, TranslateModule],
+  imports: [RouterOutlet, BottomNavComponent, NavBarComponent, LoadingComponent, CommonModule, MatIconModule, FooterComponent, TranslateModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

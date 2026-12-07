@@ -1,33 +1,24 @@
-<div class="navbar">
-  <!-- Left side: Menu button -->
-  <div class="left-section">
-    <button mat-icon-button class="menu-btn" (click)="onToggleSidebar()">
-      <mat-icon>menu</mat-icon>
-    </button>
-    <a class="brand" routerLink="/" aria-label="YumShare">
-      <img src="assets/logo.png" alt="" width="32" height="32" />
-      <span>YumShare</span>
-    </a>
-  </div>
+<header class="navbar">
+  <a class="brand" routerLink="/" aria-label="YumShare">
+    <img src="assets/logo.png" alt="" width="36" height="36" />
+    <span>YumShare</span>
+  </a>
 
-  <!-- Center: Empty space -->
-  <div class="center-section">
-    <!-- Empty center for balance -->
-  </div>
+  <nav class="main-links" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'Home' | translate }}</a>
+    <a routerLink="/search" routerLinkActive="active">{{ 'Search Recipes' | translate }}</a>
+    <a routerLink="/faq" routerLinkActive="active">{{ 'FAQ' | translate }}</a>
+  </nav>
 
-  <!-- Right side: Action icons and language toggle -->
   <div class="right-section">
-    <button 
-      mat-icon-button 
-      (click)="openSearchModal()" 
-      [matTooltip]="'Search' | translate"
-      class="search-icon-btn">
+    <button mat-icon-button (click)="openSearchModal()" [matTooltip]="'Search' | translate" aria-label="Search" class="search-icon-btn">
       <mat-icon>search</mat-icon>
     </button>
-    
+
     @if (isLoggedIn) {
-      <button mat-icon-button [matTooltip]="'Add Recipe' | translate" aria-label="Add Recipe" (click)="onAddRecipe()">
+      <button class="add-btn" (click)="onAddRecipe()">
         <mat-icon>add</mat-icon>
+        <span>{{ 'Add Recipe' | translate }}</span>
       </button>
       <button mat-icon-button [matTooltip]="'Messages' | translate" aria-label="Messages" [matBadgeHidden]="(messageCount$ | async) === 0" (click)="onMessage()" [matBadge]="messageCount$ | async" matBadgeColor="warn" matBadgeOverlap="false">
         <mat-icon>mail</mat-icon>
@@ -35,26 +26,42 @@
       <button mat-icon-button [matTooltip]="'Notifications' | translate" aria-label="Notifications" (click)="onNotification()" [matBadgeHidden]="(notificationCount$ | async) === 0" [matBadge]="notificationCount$ | async" matBadgeColor="warn" matBadgeOverlap="false">
         <mat-icon>notifications</mat-icon>
       </button>
-      <button class="avatar-btn" mat-icon-button [matTooltip]="'Profile' | translate" aria-label="Profile" (click)="onProfile()">
+      <button class="avatar-btn" [matMenuTriggerFor]="userMenu" aria-label="Account">
         @if (userAvatar) {
-          <img class="avatar" [src]="userAvatar" alt="avatar" />
+          <img class="avatar" [src]="userAvatar" alt="" />
         } @else {
           <mat-icon>person</mat-icon>
         }
       </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <button mat-menu-item (click)="onProfile()">
+          <mat-icon>person</mat-icon>
+          <span>{{ 'Profile' | translate }}</span>
+        </button>
+        <button mat-menu-item routerLink="/my-recipe">
+          <mat-icon>restaurant_menu</mat-icon>
+          <span>{{ 'My Recipes' | translate }}</span>
+        </button>
+        <button mat-menu-item routerLink="/my-favourite-recipe">
+          <mat-icon>favorite_border</mat-icon>
+          <span>{{ 'My Favorites Recipe' | translate }}</span>
+        </button>
+        <button mat-menu-item routerLink="/message">
+          <mat-icon>forum</mat-icon>
+          <span>{{ 'Messages' | translate }}</span>
+        </button>
+        <button mat-menu-item (click)="onLogout()">
+          <mat-icon>logout</mat-icon>
+          <span>{{ 'Log out' | translate }}</span>
+        </button>
+      </mat-menu>
     } @else {
-      <button mat-icon-button [matTooltip]="'Post Recipe' | translate" aria-label="Add Recipe" (click)="openLogin()">
-        <mat-icon>add</mat-icon>
-      </button>
-      <button mat-icon-button [matTooltip]="'Login' | translate" aria-label="Login" (click)="openLogin()">
-        <mat-icon>login</mat-icon>
-      </button>
+      <button class="login-btn" (click)="openLogin()">{{ 'Login' | translate }}</button>
     }
-    
-    <!-- Language toggle at the end -->
+
     <div class="custom-lang-toggle" (click)="switchLang(currentLang === 'en' ? 'vi' : 'en')">
       <span class="toggle-option" [class.active]="currentLang === 'en'">ENG</span>
       <span class="toggle-option" [class.active]="currentLang === 'vi'">VIE</span>
     </div>
   </div>
-</div>
+</header>

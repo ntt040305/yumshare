@@ -1509,6 +1509,8 @@ Global scroll behavior for better UX:
   --page-gutter: clamp(16px, 4vw, 48px);
   --section-gap: clamp(48px, 7vw, 96px);
   --content-max: 1200px;
+  --header-h: 68px;
+  --tabbar-h: 64px;
 }
 
 body {
